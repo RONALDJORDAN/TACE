@@ -1,4 +1,4 @@
-# <img src="src/ui/Assets/Icons/BotRPAui.png" width="48" style="border-radius:50%;vertical-align:middle"/> TACE — Tablet Auditor & Configurator for Education
+# <img src="icon/new_icon.ico" width="48" style="border-radius:50%;vertical-align:middle"/> TACE — Tablet Auditor & Configurator for Education
 
 ![TACE Banner](https://github.com/RONALDJORDAN/TACE/blob/main/docs/banner.svg)
 
