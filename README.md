@@ -1,4 +1,4 @@
-# TACE — Tablet Auditor & Configurator for Education
+# <img src="src/ui/Assets/Icons/BotRPAui.png" width="48" style="border-radius:50%;vertical-align:middle"/> TACE — Tablet Auditor & Configurator for Education
 
 ![TACE Banner](https://github.com/RONALDJORDAN/TACE/blob/main/docs/banner.svg)
 
@@ -21,7 +21,7 @@
 
 > **Impacto Comprovado:**
 > - Reduz erros de corrupção de dados de **10 para 1**
-> - Aumenta produção de **100/dia para 100/hora** (dependendo de conexões ADB)
+> - Aumenta produção de **100/dia para 100/Turno** (dependendo de conexões ADB)
 > - Escala de 1 a 10+ portas USB simultâneas
 
 ---
