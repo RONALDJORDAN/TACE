@@ -81,6 +81,7 @@
                     <Button x:Name="BtnMenuMonitor" Content="Monitor ADB" Style="{StaticResource NavTabButtonStyle}" Click="MenuMonitor_Click"/>
                     <Button x:Name="BtnMenuMonitorPro" Content="Monitor Pro" Style="{StaticResource NavTabButtonStyle}" Click="MenuMonitorPro_Click"/>
                     <Button x:Name="BtnMenuLearn" Content="BotLearn" Style="{StaticResource NavTabButtonStyle}" Click="MenuLearn_Click"/>
+                    <Button x:Name="BtnMenuDiagnostico" Content="Diagnóstico" Style="{StaticResource NavTabButtonStyle}" Click="MenuDiagnostico_Click"/>
                     <Button x:Name="BtnMenuRelatorios" Content="Gestão" Style="{StaticResource NavTabButtonStyle}" Click="MenuRelatorios_Click"/>
                     <Button x:Name="BtnMenuConfig" Content="Configurações" Style="{StaticResource NavTabButtonStyle}" Click="MenuConfig_Click"/>
                     <Button x:Name="BtnMenuSobre" Content="Sobre" Style="{StaticResource NavTabButtonStyle}" Click="MenuSobre_Click"/>

@@ -229,8 +229,6 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
             <!-- Cabeçalho -->
@@ -263,137 +261,8 @@
                 </Grid>
             </Border>
 
-            <!-- Indicadores -->
-            <Grid Grid.Row="1" Margin="0,0,0,12">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-
-                <Border Grid.Column="0" Style="{StaticResource Card}" Padding="14" Margin="0,0,8,0">
-                    <StackPanel>
-                        <TextBlock Text="SELETORES" Foreground="#8B98A7" FontSize="10" FontWeight="Bold"/>
-                        <TextBlock x:Name="TxtKpiStrategies" Text="0" Foreground="#E6EDF3" FontSize="24" FontWeight="Bold" Margin="0,4,0,0"/>
-                        <TextBlock Text="estratégias carregadas" Foreground="#6E7681" FontSize="10" Margin="0,2,0,0"/>
-                    </StackPanel>
-                </Border>
-
-                <Border Grid.Column="1" Style="{StaticResource Card}" Padding="14" Margin="0,0,8,0">
-                    <StackPanel>
-                        <TextBlock Text="ALVOS" Foreground="#8B98A7" FontSize="10" FontWeight="Bold"/>
-                        <TextBlock x:Name="TxtKpiTargets" Text="0" Foreground="#E6EDF3" FontSize="24" FontWeight="Bold" Margin="0,4,0,0"/>
-                        <TextBlock Text="cadastrados no motor" Foreground="#6E7681" FontSize="10" Margin="0,2,0,0"/>
-                    </StackPanel>
-                </Border>
-
-                <Border Grid.Column="2" Style="{StaticResource Card}" Padding="14" Margin="0,0,8,0">
-                    <StackPanel>
-                        <TextBlock Text="EXECUÇÕES" Foreground="#8B98A7" FontSize="10" FontWeight="Bold"/>
-                        <TextBlock x:Name="TxtKpiRuns" Text="0" Foreground="#E6EDF3" FontSize="24" FontWeight="Bold" Margin="0,4,0,0"/>
-                        <TextBlock Text="acertos e falhas registrados" Foreground="#6E7681" FontSize="10" Margin="0,2,0,0"/>
-                    </StackPanel>
-                </Border>
-
-                <Border Grid.Column="3" Style="{StaticResource Card}" Padding="14" Margin="0,0,8,0">
-                    <StackPanel>
-                        <TextBlock Text="PRECISÃO" Foreground="#8B98A7" FontSize="10" FontWeight="Bold"/>
-                        <TextBlock x:Name="TxtKpiAccuracy" Text="—" Foreground="#58A6FF" FontSize="24" FontWeight="Bold" Margin="0,4,0,0"/>
-                        <TextBlock Text="acertos sobre execuções" Foreground="#6E7681" FontSize="10" Margin="0,2,0,0"/>
-                    </StackPanel>
-                </Border>
-
-                <Border Grid.Column="4" Style="{StaticResource Card}" Padding="14">
-                    <StackPanel>
-                        <TextBlock Text="SCORE MÉDIO" Foreground="#8B98A7" FontSize="10" FontWeight="Bold"/>
-                        <TextBlock x:Name="TxtKpiScore" Text="—" Foreground="#D29922" FontSize="24" FontWeight="Bold" Margin="0,4,0,0"/>
-                        <TextBlock Text="média dos seletores" Foreground="#6E7681" FontSize="10" Margin="0,2,0,0"/>
-                    </StackPanel>
-                </Border>
-            </Grid>
-
-            <!-- Diagnóstico do seletor -->
-            <Border Grid.Row="2" Style="{StaticResource Card}" Padding="16" Margin="0,0,0,12">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                    </Grid.RowDefinitions>
-
-                    <Grid Grid.Row="0" Margin="0,0,0,10">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-
-                        <StackPanel>
-                            <TextBlock Text="Diagnóstico do Seletor" Style="{StaticResource SectionTitle}"/>
-                            <TextBlock Text="Leitura do melhor seletor registrado para o elemento selecionado." Style="{StaticResource MutedText}" Margin="0,3,0,0"/>
-                        </StackPanel>
-
-                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock Text="Elemento:" Foreground="#8B98A7" FontSize="11" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                            <ComboBox x:Name="ComboSimulador" Width="280" Height="28" Background="#0B0B13" Foreground="#E6EDF3" BorderBrush="#23233A" FontSize="11" SelectionChanged="ComboSimulador_SelectionChanged"/>
-                        </StackPanel>
-                    </Grid>
-
-                    <Border Grid.Row="1" Background="#0B0B13" CornerRadius="8" Padding="14,12" BorderBrush="#23233A" BorderThickness="1">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="300"/>
-                            </Grid.ColumnDefinitions>
-
-                            <StackPanel Grid.Column="0" Margin="0,0,16,0">
-                                <TextBlock x:Name="TxtSimTargetId" Text="ALVO: nenhuma estratégia selecionada" Foreground="#58A6FF" FontWeight="SemiBold" FontSize="11" Margin="0,0,0,8"/>
-                                <StackPanel Orientation="Horizontal" Margin="0,2">
-                                    <TextBlock Text="Rota primária:" Foreground="#8B98A7" FontSize="11" Width="92"/>
-                                    <TextBlock x:Name="TxtSimPrimary" Text="Aguardando seleção..." Foreground="#C9D1D9" FontSize="11" FontFamily="Consolas" TextTrimming="CharacterEllipsis"/>
-                                </StackPanel>
-                                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                                    <TextBlock Text="Alternativa:" Foreground="#8B98A7" FontSize="11" Width="92"/>
-                                    <TextBlock x:Name="TxtSimFallback1" Text="Aguardando seleção..." Foreground="#8B98A7" FontSize="11" FontFamily="Consolas" TextTrimming="CharacterEllipsis"/>
-                                </StackPanel>
-                            </StackPanel>
-
-                            <Border Grid.Column="1" Background="#0D0D18" CornerRadius="6" BorderBrush="#23233A" BorderThickness="1" Padding="12,10">
-                                <Grid>
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="Auto"/>
-                                        <RowDefinition Height="Auto"/>
-                                    </Grid.RowDefinitions>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-
-                                    <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,8,8">
-                                        <TextBlock Text="SCORE" Foreground="#8B98A7" FontSize="9" FontWeight="Bold"/>
-                                        <TextBlock x:Name="TxtSimScore" Text="—" Foreground="#D29922" FontSize="18" FontWeight="Bold" Margin="0,2,0,0"/>
-                                    </StackPanel>
-                                    <StackPanel Grid.Row="0" Grid.Column="1" Margin="8,0,0,8">
-                                        <TextBlock Text="PRECISÃO" Foreground="#8B98A7" FontSize="9" FontWeight="Bold"/>
-                                        <TextBlock x:Name="TxtSimPrecision" Text="—" Foreground="#58A6FF" FontSize="18" FontWeight="Bold" Margin="0,2,0,0"/>
-                                    </StackPanel>
-                                    <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,8,0">
-                                        <TextBlock Text="REGISTROS" Foreground="#8B98A7" FontSize="9" FontWeight="Bold"/>
-                                        <TextBlock x:Name="TxtSimAttempts" Text="0 registros" Foreground="#C9D1D9" FontSize="11" Margin="0,2,0,0"/>
-                                    </StackPanel>
-                                    <StackPanel Grid.Row="1" Grid.Column="1" Margin="8,0,0,0">
-                                        <TextBlock Text="STATUS" Foreground="#8B98A7" FontSize="9" FontWeight="Bold"/>
-                                        <TextBlock x:Name="TxtSimStatus" Text="Sem testes" Foreground="#8B98A7" FontSize="11" FontWeight="SemiBold" Margin="0,2,0,0"/>
-                                    </StackPanel>
-                                </Grid>
-                            </Border>
-                        </Grid>
-                    </Border>
-                </Grid>
-            </Border>
-
-            <!-- Ranking -->
-            <Border Grid.Row="3" Style="{StaticResource Card}" Padding="16" Margin="0,0,0,12">
+            <!-- Ranking Heurístico de Seletores -->
+            <Border Grid.Row="1" Style="{StaticResource Card}" Padding="16" Margin="0,0,0,12">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -537,7 +406,7 @@
             </Border>
 
             <!-- Backups -->
-            <Border Grid.Row="4" Style="{StaticResource Card}" Padding="16" Margin="0,0,0,12">
+            <Border Grid.Row="2" Style="{StaticResource Card}" Padding="16" Margin="0,0,0,12">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -589,7 +458,7 @@
             </Border>
 
             <!-- Reset -->
-            <Border Grid.Row="5" Background="#0D0D18" BorderBrush="#3D1418" BorderThickness="1" CornerRadius="10" Padding="16">
+            <Border Grid.Row="3" Background="#0D0D18" BorderBrush="#3D1418" BorderThickness="1" CornerRadius="10" Padding="16">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>

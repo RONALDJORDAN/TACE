@@ -1,0 +1,102 @@
+[2026-12-15 20:16:02] [UI_DISPATCHER] InvalidOperationException: A coleção de itens deve estar vazia antes de utilizar ItemsSource.
+   at System.Windows.Controls.ItemCollection.SetItemsSource(IEnumerable value, Func`2 GetSourceItem)
+   at System.Windows.Controls.ItemsControl.OnItemsSourceChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+   at System.Windows.FrameworkElement.OnPropertyChanged(DependencyPropertyChangedEventArgs e)
+   at System.Windows.DependencyObject.NotifyPropertyChange(DependencyPropertyChangedEventArgs args)
+   at System.Windows.DependencyObject.UpdateEffectiveValue(EntryIndex entryIndex, DependencyProperty dp, PropertyMetadata metadata, EffectiveValueEntry oldEntry, EffectiveValueEntry& newEntry, Boolean coerceWithDeferredReference, Boolean coerceWithCurrentValue, OperationType operationType)
+   at System.Windows.DependencyObject.SetValueCommon(DependencyProperty dp, Object value, PropertyMetadata metadata, Boolean coerceWithDeferredReference, Boolean coerceWithCurrentValue, OperationType operationType, Boolean isInternal)
+   at System.Windows.DependencyObject.SetValue(DependencyProperty dp, Object value)
+   at TACEUI.Views.BotLearnView.AplicarFiltroEAgrupamento() in C:\Users\Administrator\Documents\innov\TACE\src\ui\Views\BotLearnView.xaml.cs:line 288
+   at TACEUI.Views.BotLearnView.CarregarDados() in C:\Users\Administrator\Documents\innov\TACE\src\ui\Views\BotLearnView.xaml.cs:line 441
+   at TACEUI.Views.BotLearnView..ctor() in C:\Users\Administrator\Documents\innov\TACE\src\ui\Views\BotLearnView.xaml.cs:line 184
+   at TACEUI.MainWindow..ctor() in C:\Users\Administrator\Documents\innov\TACE\src\ui\Views\MainWindow.xaml.cs:line 50
+   at TACEUI.App.OnStartup(StartupEventArgs e) in C:\Users\Administrator\Documents\innov\TACE\src\ui\App.xaml.cs:line 60
+   at System.Windows.Application.<.ctor>b__1_0(Object unused)
+   at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)
+
+[2026-12-15 20:16:07] [UI_DISPATCHER] InvalidOperationException: A coleção de itens deve estar vazia antes de utilizar ItemsSource.
+   at System.Windows.Controls.ItemCollection.SetItemsSource(IEnumerable value, Func`2 GetSourceItem)
+   at System.Windows.Controls.ItemsControl.OnItemsSourceChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+   at System.Windows.FrameworkElement.OnPropertyChanged(DependencyPropertyChangedEventArgs e)
+   at System.Windows.DependencyObject.NotifyPropertyChange(DependencyPropertyChangedEventArgs args)
+   at System.Windows.DependencyObject.UpdateEffectiveValue(EntryIndex entryIndex, DependencyProperty dp, PropertyMetadata metadata, EffectiveValueEntry oldEntry, EffectiveValueEntry& newEntry, Boolean coerceWithDeferredReference, Boolean coerceWithCurrentValue, OperationType operationType)
+   at System.Windows.DependencyObject.SetValueCommon(DependencyProperty dp, Object value, PropertyMetadata metadata, Boolean coerceWithDeferredReference, Boolean coerceWithCurrentValue, OperationType operationType, Boolean isInternal)
+   at System.Windows.DependencyObject.SetValue(DependencyProperty dp, Object value)
+   at TACEUI.Views.BotLearnView.AplicarFiltroEAgrupamento() in C:\Users\Administrator\Documents\innov\TACE\src\ui\Views\BotLearnView.xaml.cs:line 288
+   at TACEUI.Views.BotLearnView.CarregarDados() in C:\Users\Administrator\Documents\innov\TACE\src\ui\Views\BotLearnView.xaml.cs:line 441
+   at TACEUI.Views.BotLearnView..ctor() in C:\Users\Administrator\Documents\innov\TACE\src\ui\Views\BotLearnView.xaml.cs:line 184
+   at TACEUI.MainWindow..ctor() in C:\Users\Administrator\Documents\innov\TACE\src\ui\Views\MainWindow.xaml.cs:line 50
+   at TACEUI.App.OnStartup(StartupEventArgs e) in C:\Users\Administrator\Documents\innov\TACE\src\ui\App.xaml.cs:line 60
+   at System.Windows.Application.<.ctor>b__1_0(Object unused)
+   at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)
+
+[2026-12-15 20:18:44] [UI_DISPATCHER] InvalidOperationException: A coleção de itens deve estar vazia antes de utilizar ItemsSource.
+   at System.Windows.Controls.ItemCollection.SetItemsSource(IEnumerable value, Func`2 GetSourceItem)
+   at System.Windows.Controls.ItemsControl.OnItemsSourceChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+   at System.Windows.FrameworkElement.OnPropertyChanged(DependencyPropertyChangedEventArgs e)
+   at System.Windows.DependencyObject.NotifyPropertyChange(DependencyPropertyChangedEventArgs args)
+   at System.Windows.DependencyObject.UpdateEffectiveValue(EntryIndex entryIndex, DependencyProperty dp, PropertyMetadata metadata, EffectiveValueEntry oldEntry, EffectiveValueEntry& newEntry, Boolean coerceWithDeferredReference, Boolean coerceWithCurrentValue, OperationType operationType)
+   at System.Windows.DependencyObject.SetValueCommon(DependencyProperty dp, Object value, PropertyMetadata metadata, Boolean coerceWithDeferredReference, Boolean coerceWithCurrentValue, OperationType operationType, Boolean isInternal)
+   at System.Windows.DependencyObject.SetValue(DependencyProperty dp, Object value)
+   at TACEUI.Views.BotLearnView.AplicarFiltroEAgrupamento() in C:\Users\Administrator\Documents\innov\TACE\src\ui\Views\BotLearnView.xaml.cs:line 288
+   at TACEUI.Views.BotLearnView.CarregarDados() in C:\Users\Administrator\Documents\innov\TACE\src\ui\Views\BotLearnView.xaml.cs:line 441
+   at TACEUI.Views.BotLearnView..ctor() in C:\Users\Administrator\Documents\innov\TACE\src\ui\Views\BotLearnView.xaml.cs:line 184
+   at TACEUI.MainWindow..ctor() in C:\Users\Administrator\Documents\innov\TACE\src\ui\Views\MainWindow.xaml.cs:line 50
+   at TACEUI.App.OnStartup(StartupEventArgs e) in C:\Users\Administrator\Documents\innov\TACE\src\ui\App.xaml.cs:line 60
+   at System.Windows.Application.<.ctor>b__1_0(Object unused)
+   at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)
+
+[2026-12-15 20:20:28] [UI_DISPATCHER] InvalidOperationException: A coleção de itens deve estar vazia antes de utilizar ItemsSource.
+   at System.Windows.Controls.ItemCollection.SetItemsSource(IEnumerable value, Func`2 GetSourceItem)
+   at System.Windows.Controls.ItemsControl.OnItemsSourceChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+   at System.Windows.FrameworkElement.OnPropertyChanged(DependencyPropertyChangedEventArgs e)
+   at System.Windows.DependencyObject.NotifyPropertyChange(DependencyPropertyChangedEventArgs args)
+   at System.Windows.DependencyObject.UpdateEffectiveValue(EntryIndex entryIndex, DependencyProperty dp, PropertyMetadata metadata, EffectiveValueEntry oldEntry, EffectiveValueEntry& newEntry, Boolean coerceWithDeferredReference, Boolean coerceWithCurrentValue, OperationType operationType)
+   at System.Windows.DependencyObject.SetValueCommon(DependencyProperty dp, Object value, PropertyMetadata metadata, Boolean coerceWithDeferredReference, Boolean coerceWithCurrentValue, OperationType operationType, Boolean isInternal)
+   at System.Windows.DependencyObject.SetValue(DependencyProperty dp, Object value)
+   at TACEUI.Views.BotLearnView.AplicarFiltroEAgrupamento() in C:\Users\Administrator\Documents\innov\TACE\src\ui\Views\BotLearnView.xaml.cs:line 288
+   at TACEUI.Views.BotLearnView.CarregarDados() in C:\Users\Administrator\Documents\innov\TACE\src\ui\Views\BotLearnView.xaml.cs:line 441
+   at TACEUI.Views.BotLearnView..ctor() in C:\Users\Administrator\Documents\innov\TACE\src\ui\Views\BotLearnView.xaml.cs:line 184
+   at TACEUI.MainWindow..ctor() in C:\Users\Administrator\Documents\innov\TACE\src\ui\Views\MainWindow.xaml.cs:line 50
+   at TACEUI.App.OnStartup(StartupEventArgs e) in C:\Users\Administrator\Documents\innov\TACE\src\ui\App.xaml.cs:line 60
+   at System.Windows.Application.<.ctor>b__1_0(Object unused)
+   at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)
+
+[2026-12-15 20:21:15] [UI_DISPATCHER] InvalidOperationException: A coleção de itens deve estar vazia antes de utilizar ItemsSource.
+   at System.Windows.Controls.ItemCollection.SetItemsSource(IEnumerable value, Func`2 GetSourceItem)
+   at System.Windows.Controls.ItemsControl.OnItemsSourceChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+   at System.Windows.FrameworkElement.OnPropertyChanged(DependencyPropertyChangedEventArgs e)
+   at System.Windows.DependencyObject.NotifyPropertyChange(DependencyPropertyChangedEventArgs args)
+   at System.Windows.DependencyObject.UpdateEffectiveValue(EntryIndex entryIndex, DependencyProperty dp, PropertyMetadata metadata, EffectiveValueEntry oldEntry, EffectiveValueEntry& newEntry, Boolean coerceWithDeferredReference, Boolean coerceWithCurrentValue, OperationType operationType)
+   at System.Windows.DependencyObject.SetValueCommon(DependencyProperty dp, Object value, PropertyMetadata metadata, Boolean coerceWithDeferredReference, Boolean coerceWithCurrentValue, OperationType operationType, Boolean isInternal)
+   at System.Windows.DependencyObject.SetValue(DependencyProperty dp, Object value)
+   at TACEUI.Views.BotLearnView.AplicarFiltroEAgrupamento() in C:\Users\Administrator\Documents\innov\TACE\src\ui\Views\BotLearnView.xaml.cs:line 288
+   at TACEUI.Views.BotLearnView.CarregarDados() in C:\Users\Administrator\Documents\innov\TACE\src\ui\Views\BotLearnView.xaml.cs:line 441
+   at TACEUI.Views.BotLearnView..ctor() in C:\Users\Administrator\Documents\innov\TACE\src\ui\Views\BotLearnView.xaml.cs:line 184
+   at TACEUI.MainWindow..ctor() in C:\Users\Administrator\Documents\innov\TACE\src\ui\Views\MainWindow.xaml.cs:line 50
+   at TACEUI.App.OnStartup(StartupEventArgs e) in C:\Users\Administrator\Documents\innov\TACE\src\ui\App.xaml.cs:line 60
+   at System.Windows.Application.<.ctor>b__1_0(Object unused)
+   at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)
+
+[2026-12-15 20:21:52] [UI_DISPATCHER] InvalidOperationException: A coleção de itens deve estar vazia antes de utilizar ItemsSource.
+   at System.Windows.Controls.ItemCollection.SetItemsSource(IEnumerable value, Func`2 GetSourceItem)
+   at System.Windows.Controls.ItemsControl.OnItemsSourceChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+   at System.Windows.FrameworkElement.OnPropertyChanged(DependencyPropertyChangedEventArgs e)
+   at System.Windows.DependencyObject.NotifyPropertyChange(DependencyPropertyChangedEventArgs args)
+   at System.Windows.DependencyObject.UpdateEffectiveValue(EntryIndex entryIndex, DependencyProperty dp, PropertyMetadata metadata, EffectiveValueEntry oldEntry, EffectiveValueEntry& newEntry, Boolean coerceWithDeferredReference, Boolean coerceWithCurrentValue, OperationType operationType)
+   at System.Windows.DependencyObject.SetValueCommon(DependencyProperty dp, Object value, PropertyMetadata metadata, Boolean coerceWithDeferredReference, Boolean coerceWithCurrentValue, OperationType operationType, Boolean isInternal)
+   at System.Windows.DependencyObject.SetValue(DependencyProperty dp, Object value)
+   at TACEUI.Views.BotLearnView.AplicarFiltroEAgrupamento() in C:\Users\Administrator\Documents\innov\TACE\src\ui\Views\BotLearnView.xaml.cs:line 288
+   at TACEUI.Views.BotLearnView.CarregarDados() in C:\Users\Administrator\Documents\innov\TACE\src\ui\Views\BotLearnView.xaml.cs:line 441
+   at TACEUI.Views.BotLearnView..ctor() in C:\Users\Administrator\Documents\innov\TACE\src\ui\Views\BotLearnView.xaml.cs:line 184
+   at TACEUI.MainWindow..ctor() in C:\Users\Administrator\Documents\innov\TACE\src\ui\Views\MainWindow.xaml.cs:line 50
+   at TACEUI.App.OnStartup(StartupEventArgs e) in C:\Users\Administrator\Documents\innov\TACE\src\ui\App.xaml.cs:line 60
+   at System.Windows.Application.<.ctor>b__1_0(Object unused)
+   at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)
+

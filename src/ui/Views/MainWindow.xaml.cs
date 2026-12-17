@@ -10,6 +10,7 @@ namespace TACEUI
         private RelatoriosView _relatoriosView;
         private ConfigView _configView;
         private BotLearnView _learnView;
+        private DiagnosticoView _diagnosticoView;
         private AboutView _aboutView;
 
         [System.Runtime.InteropServices.DllImport("BotEngine.dll", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -48,6 +49,7 @@ namespace TACEUI
             _relatoriosView = new RelatoriosView();
             _configView = new ConfigView();
             _learnView = new BotLearnView();
+            _diagnosticoView = new DiagnosticoView();
             _aboutView = new AboutView();
             
             // Atualiza a visibilidade da barra de navegação para exibir apenas a interface de monitor escolhida
@@ -136,6 +138,17 @@ namespace TACEUI
             UpdateMenuStyles(BtnMenuLearn);
         }
 
+        private void MenuDiagnostico_Click(object sender, RoutedEventArgs e)
+        {
+            NavigateToDiagnostico();
+        }
+
+        public void NavigateToDiagnostico()
+        {
+            MainContent.Content = _diagnosticoView;
+            UpdateMenuStyles(BtnMenuDiagnostico);
+        }
+
         private void MenuRelatorios_Click(object sender, RoutedEventArgs e)
         {
             NavigateToRelatorios();
@@ -163,7 +176,7 @@ namespace TACEUI
             var brushActiveBg = new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#2D1F5E"));
             var brushActiveBorder = new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#513BA6"));
 
-            System.Windows.Controls.Button[] buttons = { BtnMenuMonitor, BtnMenuMonitorPro, BtnMenuLearn, BtnMenuRelatorios, BtnMenuConfig, BtnMenuSobre };
+            System.Windows.Controls.Button[] buttons = { BtnMenuMonitor, BtnMenuMonitorPro, BtnMenuLearn, BtnMenuDiagnostico, BtnMenuRelatorios, BtnMenuConfig, BtnMenuSobre };
 
             foreach (var btn in buttons)
             {
@@ -349,6 +362,21 @@ namespace TACEUI
                 else if (e.Key == System.Windows.Input.Key.Escape)
                 {
                     monitorPro.HandleEscPress();
+                    e.Handled = true;
+                }
+            }
+            else if (MainContent.Content is DiagnosticoView diag)
+            {
+                if (e.Key == System.Windows.Input.Key.F1) { diag.RunShortcut(1); e.Handled = true; }
+                else if (e.Key == System.Windows.Input.Key.F2) { diag.RunShortcut(2); e.Handled = true; }
+                else if (e.Key == System.Windows.Input.Key.F3) { diag.RunShortcut(3); e.Handled = true; }
+                else if (e.Key == System.Windows.Input.Key.F4) { diag.RunShortcut(4); e.Handled = true; }
+                else if (e.Key == System.Windows.Input.Key.F5) { diag.RunShortcut(5); e.Handled = true; }
+                else if (e.Key == System.Windows.Input.Key.F6) { diag.RunShortcut(6); e.Handled = true; }
+                else if (e.Key == System.Windows.Input.Key.F8) { diag.RunShortcut(8); e.Handled = true; }
+                else if (e.Key == System.Windows.Input.Key.Escape || e.Key == System.Windows.Input.Key.Space)
+                {
+                    diag.PararTestes();
                     e.Handled = true;
                 }
             }

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.tace.automation">
+
+    <!--
+    AVISO: android.permission.SHUTDOWN e permissao de nivel assinatura/privilegiada.
+    Apps normais nao recebem essa permissao. O desligamento so funcionara se o app
+    for assinado com a mesma chave do sistema ou instalado como app privilegiado
+    (/system/priv-app), ou via root (su).
+    -->
+    <uses-permission android:name="android.permission.SHUTDOWN" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@drawable/ic_power"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/ic_power"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Automation"
+        android:clearTaskOnLaunch="true"
+        android:finishOnTaskLaunch="true">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:excludeFromRecents="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

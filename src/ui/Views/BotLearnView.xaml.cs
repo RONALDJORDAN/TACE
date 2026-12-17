@@ -250,219 +250,6 @@ namespace TACEUI.Views
             }
         }
 
-        public void BtnExpandAllGroups_Click(object sender, RoutedEventArgs e)
-        {
-            SetAllGroupsExpanded(true);
-        }
-
-        public void BtnCollapseAllGroups_Click(object sender, RoutedEventArgs e)
-        {
-            SetAllGroupsExpanded(false);
-        }
-
-        private void SetAllGroupsExpanded(bool expanded)
-        {
-            if (ListStrategies == null) return;
-            foreach (var expander in FindVisualChildren<Expander>(ListStrategies))
-                expander.IsExpanded = expanded;
-        }
-
-        private static System.Collections.Generic.IEnumerable<T> FindVisualChildren<T>(DependencyObject dep) where T : DependencyObject
-        {
-            if (dep == null) yield break;
-            for (int i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(dep); i++)
-            {
-                var child = System.Windows.Media.VisualTreeHelper.GetChild(dep, i);
-                if (child is T typed) yield return typed;
-                foreach (var sub in FindVisualChildren<T>(child)) yield return sub;
-            }
-        }
-
-        // Repassa a roda do mouse ao ScrollViewer da página, pois o ScrollViewer
-        // interno do ListView está desabilitado.
-        private void ListStrategies_PreviewMouseWheel(object sender, System.Windows.Input.MouseWheelEventArgs e)
-        {
-            if (sender is not ListView lv) return;
-            e.Handled = true;
-            DependencyObject? parent = lv;
-            while (parent != null && parent is not ScrollViewer)
-                parent = System.Windows.Media.VisualTreeHelper.GetParent(parent);
-            if (parent is ScrollViewer scroller)
-            {
-                var args = new System.Windows.Input.MouseWheelEventArgs(e.MouseDevice, e.Timestamp, e.Delta)
-                {
-                    RoutedEvent = UIElement.MouseWheelEvent,
-                    Source = lv
-                };
-                scroller.RaiseEvent(args);
-            }
-        }
-
-        public void ComboSimulador_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if (ComboSimulador != null && ComboSimulador.SelectedItem is string selectedFriendly)
-            {
-                AtualizarSimulador(selectedFriendly);
-            }
-        }
-
-        private void AtualizarSimulador(string friendlyName)
-        {
-            if (TxtSimTargetId == null || TxtSimPrimary == null || TxtSimFallback1 == null)
-                return;
-
-            var items = _allStrategies.Where(s => s.ElementoId == friendlyName).OrderByDescending(s => s.Score).ToList();
-            if (items.Count == 0)
-            {
-                LimparDiagnostico();
-                return;
-            }
-
-            var best = items[0];
-            TxtSimTargetId.Text = $"ALVO: {best.ElementoId} · {best.RawTargetId}";
-            TxtSimPrimary.Text = string.IsNullOrWhiteSpace(best.Query) ? "—" : best.Query;
-            TxtSimFallback1.Text = items.Count > 1 ? items[1].Query : "Sem alternativa registrada";
-            TxtSimScore.Text = $"{best.Score:+0;-0;0}";
-            TxtSimPrecision.Text = best.Precisao;
-            TxtSimAttempts.Text = best.Attempts == 0
-                ? "0 registros"
-                : $"{best.Attempts} ({best.Hits} acertos / {best.Misses} falhas)";
-            TxtSimStatus.Text = best.StatusStr;
-
-            var brush = BrushParaScore(best.Score);
-            if (TxtSimScore != null) TxtSimScore.Foreground = brush;
-            if (TxtSimStatus != null) TxtSimStatus.Foreground = brush;
-        }
-
-        private void LimparDiagnostico()
-        {
-            if (TxtSimTargetId != null) TxtSimTargetId.Text = "ALVO: nenhuma estratégia selecionada";
-            if (TxtSimPrimary != null) TxtSimPrimary.Text = "Aguardando seleção...";
-            if (TxtSimFallback1 != null) TxtSimFallback1.Text = "Aguardando seleção...";
-            if (TxtSimScore != null) TxtSimScore.Text = "—";
-            if (TxtSimPrecision != null) TxtSimPrecision.Text = "—";
-            if (TxtSimAttempts != null) TxtSimAttempts.Text = "0 registros";
-            if (TxtSimStatus != null) TxtSimStatus.Text = "Sem testes";
-        }
-
-        private void FilterModel_Click(object sender, RoutedEventArgs e)
-        {
-            if (sender is RadioButton btn && btn.Tag is string filterTag)
-            {
-                _currentModelFilter = filterTag;
-                AplicarFiltroEAgrupamento();
-            }
-        }
-
-        private void BtnAtualizar_Click(object sender, RoutedEventArgs e)
-        {
-            CarregarDados();
-            AtualizarModo();
-        }
-
-        // ============================================================
-        // Carrega os dados do motor nativo e atualiza indicadores e ranking.
-        // ============================================================
-        private void CarregarDados()
-        {
-            _allStrategies.Clear();
-            _strategies.Clear();
-
-            try
-            {
-                int totalStrategies = Engine_Learn_GetStrategyCount();
-
-                for (int i = 0; i < totalStrategies; i++)
-                {
-                    int found = Engine_Learn_GetStrategy(i, out LearnStrategyExport raw);
-                    if (found == 0) break;
-
-                    string tid = raw.TargetId ?? "";
-                    _allStrategies.Add(new LearnStrategyItem
-                    {
-                        RawTargetId = tid,
-                        Categoria = ObterCategoria(tid),
-                        ElementoId = FormatarElementoId(tid),
-                        Query = raw.Query ?? "",
-                        Score = raw.Score,
-                        Hits = raw.Hits,
-                        Misses = raw.Misses,
-                        HistoryRaw = raw.History ?? ""
-                    });
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Erro ao ler os dados do BotLearn:\n{ex.Message}",
-                    "BotLearn — Erro", MessageBoxButton.OK, MessageBoxImage.Warning);
-            }
-
-            AtualizarKpis();
-            AplicarFiltroEAgrupamento();
-
-            if (ComboSimulador != null)
-            {
-                var distinctElements = _allStrategies.Select(s => s.ElementoId).Distinct().OrderBy(x => x).ToList();
-                ComboSimulador.ItemsSource = distinctElements;
-                if (distinctElements.Count > 0)
-                    ComboSimulador.SelectedIndex = 0;
-                else
-                    LimparDiagnostico();
-            }
-
-            _resetPrimarioConfirmado = false;
-            if (BtnResetDB != null)
-                BtnResetDB.Content = "Redefinir dados adaptativos";
-
-            CarregarBackups();
-        }
-
-        private void AtualizarKpis()
-        {
-            int totalStrategies = _allStrategies.Count;
-            int targets = 0;
-            try { targets = Engine_Learn_GetTargetCount(); } catch { }
-            if (targets <= 0)
-                targets = _allStrategies.Select(s => s.RawTargetId).Distinct().Count();
-
-            int hits = _allStrategies.Sum(s => s.Hits);
-            int misses = _allStrategies.Sum(s => s.Misses);
-            int runs = hits + misses;
-            double avgScore = totalStrategies > 0 ? _allStrategies.Average(s => s.Score) : 0;
-
-            if (TxtKpiStrategies != null) TxtKpiStrategies.Text = totalStrategies.ToString();
-            if (TxtKpiTargets != null) TxtKpiTargets.Text = targets.ToString();
-            if (TxtKpiRuns != null) TxtKpiRuns.Text = runs.ToString();
-
-            if (TxtKpiAccuracy != null)
-            {
-                if (runs > 0)
-                {
-                    TxtKpiAccuracy.Text = $"{(double)hits / runs * 100.0:F1}%";
-                    TxtKpiAccuracy.Foreground = BrushFromHex("#58A6FF");
-                }
-                else
-                {
-                    TxtKpiAccuracy.Text = "—";
-                    TxtKpiAccuracy.Foreground = BrushFromHex("#8B98A7");
-                }
-            }
-
-            if (TxtKpiScore != null)
-            {
-                if (totalStrategies > 0)
-                {
-                    TxtKpiScore.Text = $"{avgScore:+0.0;-0.0;0.0}";
-                    TxtKpiScore.Foreground = BrushParaScore(avgScore);
-                }
-                else
-                {
-                    TxtKpiScore.Text = "—";
-                    TxtKpiScore.Foreground = BrushFromHex("#8B98A7");
-                }
-            }
-        }
-
         private void AplicarFiltroEAgrupamento()
         {
             var filtered = new System.Collections.Generic.List<LearnStrategyItem>();
@@ -612,6 +399,107 @@ namespace TACEUI.Views
                      id.StartsWith("f5_") ? "F5 — Etapas de Desligamento" :
                      "F1 — Etapas Gerais e Acesso"
             };
+        }
+
+        // ============================================================
+        // Carrega os dados do motor nativo e atualiza o ranking.
+        // ============================================================
+        private void CarregarDados()
+        {
+            _allStrategies.Clear();
+            _strategies.Clear();
+
+            try
+            {
+                int totalStrategies = Engine_Learn_GetStrategyCount();
+
+                for (int i = 0; i < totalStrategies; i++)
+                {
+                    int found = Engine_Learn_GetStrategy(i, out LearnStrategyExport raw);
+                    if (found == 0) break;
+
+                    string tid = raw.TargetId ?? "";
+                    _allStrategies.Add(new LearnStrategyItem
+                    {
+                        RawTargetId = tid,
+                        Categoria = ObterCategoria(tid),
+                        ElementoId = FormatarElementoId(tid),
+                        Query = raw.Query ?? "",
+                        Score = raw.Score,
+                        Hits = raw.Hits,
+                        Misses = raw.Misses,
+                        HistoryRaw = raw.History ?? ""
+                    });
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Erro ao ler os dados do BotLearn:\n{ex.Message}",
+                    "BotLearn — Erro", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+
+            AplicarFiltroEAgrupamento();
+
+            _resetPrimarioConfirmado = false;
+            if (BtnResetDB != null)
+                BtnResetDB.Content = "Redefinir dados adaptativos";
+
+            CarregarBackups();
+        }
+
+        public void BtnExpandAllGroups_Click(object sender, RoutedEventArgs e)
+        {
+            SetAllGroupsExpanded(true);
+        }
+
+        public void BtnCollapseAllGroups_Click(object sender, RoutedEventArgs e)
+        {
+            SetAllGroupsExpanded(false);
+        }
+
+        private void SetAllGroupsExpanded(bool expanded)
+        {
+            if (ListStrategies == null) return;
+            foreach (var expander in FindVisualChildren<Expander>(ListStrategies))
+                expander.IsExpanded = expanded;
+        }
+
+        private static System.Collections.Generic.IEnumerable<T> FindVisualChildren<T>(DependencyObject dep) where T : DependencyObject
+        {
+            if (dep == null) yield break;
+            for (int i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(dep); i++)
+            {
+                var child = System.Windows.Media.VisualTreeHelper.GetChild(dep, i);
+                if (child is T typed) yield return typed;
+                foreach (var sub in FindVisualChildren<T>(child)) yield return sub;
+            }
+        }
+
+        private void ListStrategies_PreviewMouseWheel(object sender, System.Windows.Input.MouseWheelEventArgs e)
+        {
+            if (sender is not ListView lv) return;
+            e.Handled = true;
+            DependencyObject? parent = lv;
+            while (parent != null && parent is not ScrollViewer)
+                parent = System.Windows.Media.VisualTreeHelper.GetParent(parent);
+            if (parent is ScrollViewer scroller)
+            {
+                var args = new System.Windows.Input.MouseWheelEventArgs(e.MouseDevice, e.Timestamp, e.Delta)
+                {
+                    RoutedEvent = UIElement.MouseWheelEvent,
+                    Source = lv
+                };
+                scroller.RaiseEvent(args);
+            }
+        }
+
+        private void FilterModel_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is RadioButton btn && btn.Tag is string filterTag)
+            {
+                _currentModelFilter = filterTag;
+                AplicarFiltroEAgrupamento();
+            }
         }
 
         private void BtnMapeamento_Click(object sender, RoutedEventArgs e)

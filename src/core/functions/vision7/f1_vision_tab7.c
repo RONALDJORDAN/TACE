@@ -184,6 +184,15 @@ static const char *V7_DEBLOAT_PACKAGES[] = {
     // 13. Google Play Store
     "com.android.vending",
 
+    // 13.1 Google Play Games
+    "com.google.android.play.games",
+
+    // 13.2 Google Play Livros
+    "com.google.android.apps.books",
+
+    // 13.3 Encontrar Meu Dispositivo
+    "com.google.android.apps.adm",
+
     // 14. Relógio / DeskClock
     "com.google.android.deskclock", "com.android.deskclock",
 

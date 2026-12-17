@@ -1974,3 +1974,63 @@ O **InnoAI** é o motor de inteligência e automação visual da Plataforma Inno
   - Preservação do seed canônico config/municipios.csv.
 - **Build de Auditoria:** Executado ControleGeral.bat 1 gerando a versão 27.10.2026.0938, com BotEngine.dll e TACEui.exe compilados com sucesso e log registrado em docs/registros/2026-10-27/09-38_Plataforma_TACE_DESKTOP_BUILD.
 - **Sincronização:** Branch main atualizada e enviada para o remoto origin/main via Conventional Commits.
+
+### [2026-12-15] - AJUSTES F1 VISION 7 DEBLOAT E SIMPLIFICAÇÃO BOTLEARNVIEW
+- **F1 Vision 7 — Debloat (Etapa 1.5):** Adicionados 3 novos pacotes ao array `V7_DEBLOAT_PACKAGES` em `src/core/functions/vision7/f1_vision_tab7.c`:
+  - `com.google.android.play.games` (Google Play Games)
+  - `com.google.android.apps.books` (Google Play Livros)
+  - `com.google.android.apps.adm` (Encontrar Meu Dispositivo)
+  - Total de pacotes no debloat: 50 (era 47). Método mantido: uninstall-first + disable + suspend batched (6 cmd/ADB).
+- **BotLearnView — Simplificação da UI (XAML + C#):**
+  - **Removido:** Dashboard KPI (Grid.Row 1) — 5 cards: Seletores, Alvos, Execuções, Precisão, Score Médio.
+  - **Removido:** Diagnóstico do Seletor (Grid.Row 2) — ComboBox simulador + painel Score/Precisão/Registros/Status.
+  - **Mantido apenas:** Ranking Heurístico de Seletores (novo Grid.Row 1) com filtros por modelo (TODOS/V7/M7/T20/GERAL), busca textual, agrupamento por etapa via Expander, colunas: Elemento, Seletor, Score, Acertos, Falhas, Precisão, Histórico, Status.
+  - **Code-behind limpo:** Removidos `AtualizarKpis()`, `ComboSimulador_SelectionChanged()`, `AtualizarSimulador()`, `LimparDiagnostico()`. Mantidos handlers de ranking, filtros, scroll, expand/recolher, backups, reset dupla confirmação, mapeamento mental.
+  - Grid.RowDefinitions reduzido de 6 para 4 linhas.
+- **Build TESTE validado:** `ControleGeral.bat 1` → versão `15.12.2026.1626`, `BotEngine.dll` + `TACEui.exe` em `data/output/`, **Zero Warnings / Zero Errors**. Auditoria em `docs/registros/2026-12-15/16-26_Plataforma_TACE_DESKTOP_BUILD`.
+
+### [2026-12-17] - NOVO MÓDULO DIAGNÓSTICO (PAINEL ADB COMPLETO)
+- **Pedido:** criar módulo "Diagnóstico" no menu superior, ao lado de Monitor ADB, BotLearn, Gestão, Configurações e Sobre — painel completo de diagnóstico do equipamento via ADB com testes e GUI dedicada.
+- **Novos arquivos:**
+  - `src/ui/Views/DiagnosticoView.xaml` — GUI dedicada: cabeçalho com badge de dispositivos, seletor de equipamento (ComboBox) + botões Atualizar/Executar/Limpar, resumo (Testes/OK/FALHAS/ATENÇÃO/Tempo), lista de resultados por teste (status colorido + detalhe) e console de saída dos comandos (Consolas).
+  - `src/ui/Views/DiagnosticoView.xaml.cs` — lógica: P/Invoke do motor (`Engine_RefreshDevices`, `Engine_GetDeviceCount`, `Engine_GetDevice`, `Engine_RunAdbShell`), 13 testes sequenciais em background com atualização via Dispatcher.
+- **Testes implementados (todos leitura, sem alterar o aparelho):**
+  1. Shell ADB (baseline `echo TACE_DIAG_OK`)
+  2. Boot completo (`sys.boot_completed`)
+  3. Versão do Android (`ro.build.version.release/sdk/date`)
+  4. Modelo/produto/fingerprint (`ro.product.*`, `ro.build.fingerprint`)
+  5. Resolução/densidade (`wm size`, `wm density`)
+  6. Bateria (`dumpsys battery`: nível, health, status, temp/volume)
+  7. Armazenamento `/data` (`df /data` → % uso, semáforo OK/ATENÇÃO/FALHA)
+  8. Memória RAM (`/proc/meminfo` MemTotal/MemAvailable → % disponível)
+  9. CPU/ABI/kernel (`ro.product.cpu.abi`, `ro.kernel.version`)
+  10. Root (`su -c id` → informa se raizado, ATENÇÃO)
+  11. Wakefulness da tela (`dumpsys power` mWakefulness)
+  12. Modo avião (`settings get global airplane_mode_on`)
+  13. Data/hora (`date`)
+- **Menu:** adicionado `BtnMenuDiagnostico` ("Diagnóstico") entre BotLearn e Gestão em `MainWindow.xaml`; campo `_diagnosticoView`, instanciação no construtor, `NavigateToDiagnostico()` e inclusão no array de `UpdateMenuStyles` em `MainWindow.xaml.cs`.
+- **Correções de compilação:** removido uso de `out` como nome de variável (palavra-chave) → `output`; event `SelectedItemChanged` → `SelectionChanged` com guarda `_isRunning` para não sobrescrever o log consolidado durante execução.
+- **Build validado:** TESTE v`17.12.2026.1500` e RELEASE v`17.12.2026.1501` — sucessos. App inicia sem crash (12s+, `anti_crash.log` só inicialização). Auditorias em `docs/registros/2026-12-17/14-57`, `14-59`, `15-00`, `15-01`.
+- **Escopo/pendências:** requer aparelho autorizado (adb) para executar testes; sem tablet físico aqui, a validação foi compilação + inicialização. Sem alteração no motor C.
+
+### [2026-12-17] - REDESIGN DO LAYOUT DO MÓDULO DIAGNÓSTICO (por especificação)
+- **Pedido:** ajustar o layout do módulo Diagnóstico conforme detalhamento completo (paleta roxo/lilás TACE, semântica verde/âmbar/vermelho, faixa de dispositivo com ações rápidas, menu lateral, 3 colunas com monitores + matriz de testes, rodapé com console + bateria/atalhos).
+- **Paleta implementada:** canvas `#0C0C14`, cards `#14141F`/`#101018`, bordas `#2A2A40`; acento TACE roxo `#7C3AED`/lilás `#A78BFA`; telemetria ciano `#22D3EE` (CPU), azul-royal `#3B82F6` (RAM), lilás `#A78BFA` (GPU); semântica PASSOU `#22C55E`, PENDENTE `#F59E0B`, FALHA `#EF4446`, ERRO `#F87171`.
+- **Nova estrutura do `DiagnosticoView.xaml`:** cabeçalho do módulo + seletor de dispositivo (ComboBox) e Atualizar; faixa de dispositivo (LED verde + modelo/serial/USB/ADB AUTORIZADO) com ações rápidas Atualizar/Wi-Fi/Reiniciar/Print/Espa-lhamento (Wi-Fi e Espelhamento desativados com tooltip); menu lateral com 12 itens (Terminal/Logcat trocam a aba do console, Bateria/CPU-Tela/Storage disparam testes); 3 colunas — Informações do Dispositivo (ilustração de tablet + 12 campos reais), Monitores de Desempenho (gauges circulares CPU/RAM/GPU + throttling/temperatura com gráficos de linha), Matriz de Testes (resumo PASSOU/FALHAS/PENDENTES + Executar Completo/Parar + lista); rodapé com Console ADB/Logcat (4 abas: Logcat, Terminal, Dumpsys Battery, Processos; comando + Enviar/Limpar/Exportar) e Resumo da Bateria + atalhos [F1]–[F8] + Parar [ESC/ESP].
+- **Nova lógica no `.xaml.cs`:** leitura de informações reais (CPU/cores via /proc/cpuinfo, RAM total, armazenamento via df, SELinux `ro.selinux`, root via su, MAC/porta USB do motor); timer de 2s atualiza CPU (`dumpsys cpuinfo`), RAM (`/proc/meminfo`) e temperatura (`thermal_zone0`/`dumpsys thermalservice`) + gráfico de linha; testes agora retornam PASSOU/PENDENTE/FALHA/ERRO com estado PENDENTE pré-preenchido; console com abas, comando customizado e Exportar para `logs/diagnostico_<ts>.txt`; atalhos [F1]–[F8] e Parar (CancellationToken) também mapeados no teclado via `MainWindow.Window_PreviewKeyDown`.
+- **Ações rápidas:** Reiniciar (confirmação + `adb shell reboot`), Print (`screencap -p /sdcard/TACE_print.png`), Wi-Fi/Espa-lhamento com mensagem "em desenvolvimento".
+- **Correções de compilação:** `Dispatcher` read-only no `DispatcherTimer` (removido atribuição); campos nulos inicializados com `null!`; removidas referências a `TxtResultCount`/`PlaceholderText` (não existem no novo XAML); removidos handlers BtnF duplicados.
+- **Build validado:** TESTE v`17.12.2026.1545` e RELEASE v`17.12.2026.1545` — **zero warnings/errors**. App inicia sem crash (12s+, `anti_crash.log` só inicialização). Auditorias em `docs/registros/2026-12-17/15-36` a `15-45`.
+- **Notas:** GPU/temperatura/ciclos de bateria dependem de suporte do aparelho (GPU e ciclos podem retornar "—" sem suporte); validação real de testes requer tablet físico autorizado. Sem alteração no motor C.
+
+### [2026-12-17] - AJUSTE DE LAYOUT PARA TELA ÚNICA (Diagnóstico)
+- **Pedido:** ajustar tudo para caber dentro da tela (sem scroll/exceder a viewport).
+- **Causa raiz:** colunas de Monitores e Matriz de Testes tinham `Grid.RowDefinitions` com 3 linhas, mas o conteúdo usava a linha 3 (throttling / ListBox) → áreas com altura 0/clipping e UI estourando.
+- **Correções no `DiagnosticoView.xaml`:**
+  - Monitores: `RowDefinitions` Auto/Auto/Auto/* (gauges Row2, throttling Row3 em `*`).
+  - Matriz de Testes: `RowDefinitions` Auto/Auto/Auto/* (resumo Row2, lista Row3 em `*`).
+  - Compactação: console 140→110, ilustração 120x180→110x150, gauges 72→64, canvas de temperatura sem altura fixa (estica na linha `*`).
+  - Rota raiz Auto/Auto/*/Auto (header/statusbar/main/footer); main `*` absorve o restante.
+- **Comportamento:** lista de testes e throttling esticam/rolam internamente; header/statusbar/rodapé sempre visíveis; preenche a janela (MainWindow Maximized).
+- **Build validado:** TESTE v`17.12.2026.1552` e RELEASE v`17.12.2026.1554` — zero warnings/errors; app inicia sem crash. Auditorias em `docs/registros/2026-12-17/15-51` e `15-54`.
+- **Notas:** validação visual final exige aberto na tela (ambiente headless aqui); sem alteração no motor C.
