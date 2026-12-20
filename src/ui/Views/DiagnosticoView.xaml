@@ -3,141 +3,64 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:local="clr-namespace:TACEUI.Views"
              mc:Ignorable="d"
-             d:DesignHeight="1100" d:DesignWidth="1400"
-             Background="#0C0C14"
+             d:DesignHeight="900" d:DesignWidth="1600"
+             Background="#090B18"
              FontFamily="Segoe UI">
 
     <UserControl.Resources>
-        <!-- Cartões -->
+        <!-- Cartoes -->
         <Style x:Key="Card" TargetType="Border">
-            <Setter Property="Background" Value="#14141F"/>
-            <Setter Property="BorderBrush" Value="#2A2A40"/>
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#12132A" Offset="0"/>
+                        <GradientStop Color="#0E0F20" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="BorderBrush" Value="#2B2650"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="14"/>
+        </Style>
+
+        <Style x:Key="CardSoft" TargetType="Border">
+            <Setter Property="Background" Value="#0B0D1D"/>
+            <Setter Property="BorderBrush" Value="#221F42"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="12"/>
         </Style>
 
-        <Style x:Key="CardAlt" TargetType="Border">
-            <Setter Property="Background" Value="#101018"/>
-            <Setter Property="BorderBrush" Value="#23233A"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="10"/>
-        </Style>
-
         <Style x:Key="SectionTitle" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#E6EDF3"/>
-            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#EDF2FF"/>
+            <Setter Property="FontSize" Value="14.5"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
         </Style>
 
-        <Style x:Key="MutedText" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#8B98A7"/>
-            <Setter Property="FontSize" Value="11"/>
-        </Style>
-
-        <Style x:Key="DimText" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#6E7681"/>
-            <Setter Property="FontSize" Value="10"/>
-        </Style>
-
-        <Style x:Key="ValueText" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#E6EDF3"/>
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
-        </Style>
-
-        <!-- Botões -->
-        <Style x:Key="PrimaryBtn" TargetType="Button">
-            <Setter Property="Background" Value="#7C3AED"/>
-            <Setter Property="Foreground" Value="#FFFFFF"/>
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Padding" Value="16,8"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
-                                BorderBrush="#A78BFA" BorderThickness="1"
-                                CornerRadius="8" Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#8B5CF6"/>
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#6D28D9"/>
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter TargetName="Bd" Property="Background" Value="#1A1A2E"/>
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="#2A2A40"/>
-                                <Setter Property="Foreground" Value="#6E7681"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <Style x:Key="SecondaryBtn" TargetType="Button">
-            <Setter Property="Background" Value="#1A1A2E"/>
-            <Setter Property="Foreground" Value="#C9D1D9"/>
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Padding" Value="14,7"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="1" CornerRadius="8" Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#23233A"/>
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#141424"/>
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter TargetName="Bd" Property="Background" Value="#141420"/>
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="#1E1E2E"/>
-                                <Setter Property="Foreground" Value="#565B6B"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <!-- Atalho de função [F1]-[F8]: borda/texto em cor de destaque -->
-        <Style x:Key="ShortcutBtn" TargetType="Button">
-            <Setter Property="Background" Value="#12121C"/>
-            <Setter Property="Foreground" Value="#C9D1D9"/>
-            <Setter Property="FontSize" Value="10"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Padding" Value="8,6"/>
-            <Setter Property="BorderBrush" Value="#2A2A40"/>
+        <!-- Menu lateral -->
+        <Style x:Key="SidebarItem" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#A9B2C9"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Padding" Value="10,9"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border x:Name="Bd" Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="8" Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
-                                              TextBlock.Foreground="{TemplateBinding Foreground}"/>
+                                CornerRadius="9" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"
+                                              TextElement.Foreground="{TemplateBinding Foreground}"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#1A1A2E"/>
+                                <Setter TargetName="Bd" Property="Background" Value="#1A1B3A"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -145,25 +68,34 @@
             </Setter>
         </Style>
 
-        <!-- Menu lateral -->
-        <Style x:Key="SidebarItem" TargetType="Button">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Foreground" Value="#A9B0C0"/>
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="Padding" Value="10,8"/>
+        <!-- Botoes de acao rapida da barra de dispositivo -->
+        <Style x:Key="QuickActionBtn" TargetType="Button">
+            <Setter Property="Background" Value="#12142B"/>
+            <Setter Property="Foreground" Value="#D7DEF0"/>
+            <Setter Property="BorderBrush" Value="#2C2C55"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="9,7"/>
             <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="HorizontalContentAlignment" Value="Left"/>
-            <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="9" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              TextElement.Foreground="{TemplateBinding Foreground}"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#1A1A2E"/>
+                                <Setter TargetName="Bd" Property="Background" Value="#1D1F3D"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#4C4A86"/>
                                 <Setter Property="Foreground" Value="#FFFFFF"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -172,24 +104,29 @@
         </Style>
 
         <!-- Abas do console -->
-        <Style x:Key="ConsoleTab" TargetType="Button">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Foreground" Value="#8B98A7"/>
-            <Setter Property="FontSize" Value="11"/>
+        <Style x:Key="TabBtn" TargetType="Button">
+            <Setter Property="Background" Value="#10122A"/>
+            <Setter Property="Foreground" Value="#98A2C0"/>
+            <Setter Property="BorderBrush" Value="#2A2A52"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="10"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="5,5"/>
             <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Padding" Value="10,6"/>
-            <Setter Property="BorderThickness" Value="0,0,1,0"/>
-            <Setter Property="BorderBrush" Value="#23233A"/>
+            <Setter Property="Margin" Value="0,0,4,0"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="0" Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              TextElement.Foreground="{TemplateBinding Foreground}"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#1A1A2E"/>
+                                <Setter TargetName="Bd" Property="Background" Value="#1B1D3C"/>
                                 <Setter Property="Foreground" Value="#FFFFFF"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -197,409 +134,1072 @@
                 </Setter.Value>
             </Setter>
         </Style>
+
+        <!-- Botoes de atalho coloridos -->
+        <Style x:Key="ShortcutCardBtn" TargetType="Button">
+            <Setter Property="Background" Value="#10122A"/>
+            <Setter Property="Foreground" Value="#E6EDF3"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="12" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              TextElement.Foreground="{TemplateBinding Foreground}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.86"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.7"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Botao principal com gradiente -->
+        <Style x:Key="GradientActionBtn" TargetType="Button">
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#67E8F9"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="14,10"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#7C3AED" BlurRadius="18" ShadowDepth="0" Opacity="0.38"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="12" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              TextElement.Foreground="{TemplateBinding Foreground}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.78"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Botoes pequenos do console -->
+        <Style x:Key="SmallPrimaryBtn" TargetType="Button">
+            <Setter Property="Background" Value="#241B44"/>
+            <Setter Property="Foreground" Value="#E9D5FF"/>
+            <Setter Property="BorderBrush" Value="#7C3AED"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="10.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="9,5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              TextElement.Foreground="{TemplateBinding Foreground}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#33245F"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SmallSecondaryBtn" TargetType="Button">
+            <Setter Property="Background" Value="#151731"/>
+            <Setter Property="Foreground" Value="#C9D1D9"/>
+            <Setter Property="BorderBrush" Value="#2C2C55"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="10.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="9,5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              TextElement.Foreground="{TemplateBinding Foreground}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#222442"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Item da lista de testes -->
+        <Style x:Key="ResultItemStyle" TargetType="ListBoxItem">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="1,3"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"
+                                CornerRadius="6">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#171A36"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#1C1F40"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Paginas dos submenus do Diagnostico -->
+        <Style x:Key="PagePrimaryBtn" TargetType="Button" BasedOn="{StaticResource SmallPrimaryBtn}">
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Padding" Value="12,7"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+
+        <Style x:Key="PageSecondaryBtn" TargetType="Button" BasedOn="{StaticResource SmallSecondaryBtn}">
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Padding" Value="12,7"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+
+        <Style x:Key="PageInputBox" TargetType="TextBox">
+            <Setter Property="Background" Value="#0A0C1B"/>
+            <Setter Property="Foreground" Value="#EDF2FF"/>
+            <Setter Property="BorderBrush" Value="#2C2C55"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Padding" Value="7,4"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="PageOutputBox" TargetType="TextBox">
+            <Setter Property="Background" Value="#070A16"/>
+            <Setter Property="Foreground" Value="#D5DDF2"/>
+            <Setter Property="BorderBrush" Value="#252552"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="TextWrapping" Value="NoWrap"/>
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="HorizontalScrollBarVisibility" Value="Auto"/>
+        </Style>
     </UserControl.Resources>
 
     <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="16*" MinWidth="240"/>
+            <ColumnDefinition Width="84*"/>
+        </Grid.ColumnDefinitions>
 
-        <!-- ===== Cabeçalho do módulo ===== -->
-        <Border Grid.Row="0" Style="{StaticResource Card}" Padding="18" Margin="0,0,0,10">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <StackPanel Grid.Column="0">
-                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <TextBlock Text="Diagnóstico" Foreground="#E6EDF3" FontSize="24" FontWeight="Bold"/>
-                        <Border x:Name="BadgeModo" Background="#1B1433" BorderBrush="#7C3AED" BorderThickness="1" CornerRadius="6" Padding="8,3" Margin="12,2,0,0" VerticalAlignment="Center">
-                            <TextBlock x:Name="TxtDiagnosticoBadge" Text="SEM DISPOSITIVO" Foreground="#A78BFA" FontSize="10" FontWeight="Bold"/>
-                        </Border>
-                    </StackPanel>
-                    <TextBlock Text="Inspeção completa do equipamento via ADB: hardware, desempenho e matriz de testes." Foreground="#8B98A7" FontSize="13" Margin="0,4,0,0"/>
-                    <TextBlock Text="Somente leitura — nenhum dado do aparelho é alterado." Foreground="#6E7681" FontSize="11" Margin="0,2,0,0"/>
-                </StackPanel>
-                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                    <ComboBox x:Name="CmbDispositivo" Width="320" Height="32" Background="#0B0B12" Foreground="#E6EDF3"
-                              BorderBrush="#2A2A40" FontSize="12" DisplayMemberPath="Display"
-                              SelectionChanged="CmbDispositivo_SelectionChanged" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                    <Button x:Name="BtnAtualizarDispositivo" Style="{StaticResource SecondaryBtn}" Click="BtnAtualizarDispositivo_Click" ToolTip="Reverificar dispositivos conectados">
-                        🔄 Atualizar
+        <!-- ===== Menu lateral ===== -->
+        <Border Grid.Column="0" BorderBrush="#221F42" BorderThickness="0,0,1,0" Padding="14,14,14,12">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#0C0E20" Offset="0"/>
+                    <GradientStop Color="#090B18" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="MENU PRINCIPAL" Foreground="#8C96B8" FontSize="11.5" FontWeight="SemiBold" Margin="8,2,0,12"/>
+                <StackPanel x:Name="SidebarPanel">
+                    <Button x:Name="BtnSidebarDashboard" Tag="dashboard" Style="{StaticResource SidebarItem}" Click="SidebarItem_Click" Margin="0,0,0,3">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE80F;" FontFamily="Segoe MDL2 Assets" FontSize="15" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Dashboard" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="BtnSidebarInfo" Tag="info" Style="{StaticResource SidebarItem}" Click="SidebarItem_Click" Margin="0,0,0,3">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE946;" FontFamily="Segoe MDL2 Assets" FontSize="15" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Informações do Dispositivo" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="BtnSidebarBattery" Tag="bateria" Style="{StaticResource SidebarItem}" Click="SidebarItem_Click" Margin="0,0,0,3">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE83F;" FontFamily="Segoe MDL2 Assets" FontSize="15" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Diagnóstico de Bateria" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="BtnSidebarPerformance" Tag="performance" Style="{StaticResource SidebarItem}" Click="SidebarItem_Click" Margin="0,0,0,3">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE9D9;" FontFamily="Segoe MDL2 Assets" FontSize="15" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Monitor de CPU &amp; Memória" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="BtnSidebarStorage" Tag="storage" Style="{StaticResource SidebarItem}" Click="SidebarItem_Click" Margin="0,0,0,3">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE8B7;" FontFamily="Segoe MDL2 Assets" FontSize="15" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Armazenamento &amp; Arquivos" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="BtnSidebarScreen" Tag="tela" Style="{StaticResource SidebarItem}" Click="SidebarItem_Click" Margin="0,0,0,3">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE7F4;" FontFamily="Segoe MDL2 Assets" FontSize="15" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Testes de Tela &amp; Sensores" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="BtnSidebarApps" Tag="apps" Style="{StaticResource SidebarItem}" Click="SidebarItem_Click" Margin="0,0,0,3">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE71D;" FontFamily="Segoe MDL2 Assets" FontSize="15" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Gerenciador de Apps" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="BtnSidebarTerminal" Tag="terminal" Style="{StaticResource SidebarItem}" Click="SidebarItem_Click" Margin="0,0,0,3">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE756;" FontFamily="Segoe MDL2 Assets" FontSize="15" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Terminal &amp; Shell ADB" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="BtnSidebarLogcat" Tag="logcat" Style="{StaticResource SidebarItem}" Click="SidebarItem_Click" Margin="0,0,0,3">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" FontSize="15" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Analisador de Logcat" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="BtnSidebarReports" Tag="relatorios" Style="{StaticResource SidebarItem}" Click="SidebarItem_Click" Margin="0,0,0,3">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE7C3;" FontFamily="Segoe MDL2 Assets" FontSize="15" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Relatórios de Diagnóstico" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="BtnSidebarTools" Tag="ferramentas" Style="{StaticResource SidebarItem}" Click="SidebarItem_Click" Margin="0,0,0,3">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE90F;" FontFamily="Segoe MDL2 Assets" FontSize="15" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Ferramentas &amp; Utilitários" VerticalAlignment="Center"/>
+                        </StackPanel>
                     </Button>
                 </StackPanel>
-            </Grid>
+            </DockPanel>
         </Border>
 
-        <!-- ===== Barra de dispositivo + ações rápidas ===== -->
-        <Border Grid.Row="1" Style="{StaticResource CardAlt}" Padding="12,10" Margin="0,0,0,10">
-            <Grid>
+        <!-- ===== Area principal ===== -->
+        <Grid Grid.Column="1" Margin="14,12,16,14">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- ===== Barra de dispositivo conectado ===== -->
+            <Border Grid.Row="0" Style="{StaticResource Card}" Padding="14,10" Margin="0,0,0,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Column="0" VerticalAlignment="Center" Margin="0,0,10,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Ellipse x:Name="DeviceDot" Grid.Column="0" Width="11" Height="11" Fill="#6B7280" Margin="0,0,10,0" VerticalAlignment="Center">
+                            <Ellipse.Effect>
+                                <DropShadowEffect Color="#22C55E" BlurRadius="8" Opacity="0.85" ShadowDepth="0"/>
+                            </Ellipse.Effect>
+                        </Ellipse>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock x:Name="TxtConnDevice" Text="Nenhum dispositivo conectado" Foreground="#F1F5FF" FontSize="13.5" FontWeight="Bold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+                            <TextBlock x:Name="TxtConnSub" Text="(Conecte um tablet via USB e autorize o ADB)" Foreground="#F59E0B" FontSize="11" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <ComboBox x:Name="CmbDispositivo" Width="230" Height="30" Background="#12142B" Foreground="#E6EDF3"
+                                  BorderBrush="#2C2C55" FontSize="11" DisplayMemberPath="Display" Visibility="Collapsed"
+                                  SelectionChanged="CmbDispositivo_SelectionChanged" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <Button x:Name="BtnQuickAtualizar" Style="{StaticResource QuickActionBtn}" Click="BtnQuickAtualizar_Click" Margin="0,0,5,0" ToolTip="Reverificar dispositivos conectados">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE72C;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Atualizar Dispositivos" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="BtnQuickWifi" Style="{StaticResource QuickActionBtn}" Click="BtnQuickWifi_Click" Margin="0,0,5,0" ToolTip="Conexão ADB via Wi-Fi (em desenvolvimento)">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE701;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Conectar ADB Wi-Fi" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="BtnQuickReboot" Style="{StaticResource QuickActionBtn}" Click="BtnQuickReboot_Click" Margin="0,0,5,0" ToolTip="Reiniciar o equipamento">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE7E8;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Reiniciar Aparelho" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="BtnQuickPrint" Style="{StaticResource QuickActionBtn}" Click="BtnQuickPrint_Click" Margin="0,0,5,0" ToolTip="Capturar tela no aparelho">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE749;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Tirar Print" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="BtnQuickMirror" Style="{StaticResource QuickActionBtn}" Click="BtnQuickMirror_Click" ToolTip="Espelhamento scrcpy (em desenvolvimento)">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE7F4;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Espelhamento (scrcpy)" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- ===== Conteudo central: Informacoes / Monitores / Matriz ===== -->
+            <Grid x:Name="GridDashboardCentral" Grid.Row="1" Margin="0,0,0,10">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="305"/>
+                    <ColumnDefinition Width="1.84*"/>
+                    <ColumnDefinition Width="1.70*"/>
                 </Grid.ColumnDefinitions>
 
-                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Ellipse Width="10" Height="10" Fill="#22C55E" Margin="0,0,8,0">
-                        <Ellipse.Effect>
-                            <DropShadowEffect Color="#22C55E" BlurRadius="6" Opacity="0.8" ShadowDepth="0"/>
-                        </Ellipse.Effect>
-                    </Ellipse>
-                    <TextBlock x:Name="TxtDeviceStatus" Text="Nenhum dispositivo conectado" Foreground="#E6EDF3" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                </StackPanel>
+                <!-- ===== Informacoes do Aparelho ===== -->
+                <Border Grid.Column="0" Style="{StaticResource Card}" Padding="14,12" Margin="0,0,10,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
 
-                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button x:Name="BtnQuickAtualizar" Style="{StaticResource SecondaryBtn}" Click="BtnAtualizarDispositivo_Click" Foreground="#22D3EE" BorderBrush="#22D3EE" Padding="10,6" FontSize="11">🔄 Atualizar Dispositivos</Button>
-                    <Button x:Name="BtnQuickWifi" Style="{StaticResource SecondaryBtn}" Click="BtnQuickWifi_Click" Foreground="#F59E0B" BorderBrush="#F59E0B" Padding="10,6" FontSize="11" ToolTip="Conexão ADB via Wi-Fi (em desenvolvimento)">Wi-Fi</Button>
-                    <Button x:Name="BtnQuickReboot" Style="{StaticResource SecondaryBtn}" Click="BtnQuickReboot_Click" Foreground="#F97316" BorderBrush="#F97316" Padding="10,6" FontSize="11" ToolTip="Reiniciar o equipamento">Reiniciar</Button>
-                    <Button x:Name="BtnQuickPrint" Style="{StaticResource SecondaryBtn}" Click="BtnQuickPrint_Click" Foreground="#38BDF8" BorderBrush="#38BDF8" Padding="10,6" FontSize="11" ToolTip="Capturar tela no aparelho">Print</Button>
-                    <Button x:Name="BtnQuickMirror" Style="{StaticResource SecondaryBtn}" Click="BtnQuickMirror_Click" Foreground="#A78BFA" BorderBrush="#A78BFA" Padding="10,6" FontSize="11" ToolTip="Espelhamento scrcpy (em desenvolvimento)">Espelhamento</Button>
-                </StackPanel>
-            </Grid>
-        </Border>
+                        <TextBlock Grid.Row="0" Text="Informações do Aparelho" Style="{StaticResource SectionTitle}" Margin="0,0,0,8"/>
 
-        <!-- ===== Área principal: menu lateral + 3 colunas ===== -->
-        <Grid Grid.Row="2" Margin="0,0,0,10">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="230"/>
-                <ColumnDefinition Width="340"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-
-            <!-- Menu lateral -->
-            <Border Grid.Column="0" Style="{StaticResource Card}" Padding="8" Margin="0,0,10,0" VerticalAlignment="Stretch">
-                <StackPanel>
-                    <TextBlock Text="MENU PRINCIPAL" Foreground="#6E7681" FontSize="10" FontWeight="Bold" Margin="4,4,4,8"/>
-                    <Button Tag="dashboard" Content="🏠  Dashboard" Style="{StaticResource SidebarItem}" Click="SidebarItem_Click"/>
-                    <Button Tag="info" Content="📱  Informações do Dispositivo" Style="{StaticResource SidebarItem}" Click="SidebarItem_Click" IsEnabled="False"/>
-                    <Button Tag="bateria" Content="🔋  Diagnóstico de Bateria" Style="{StaticResource SidebarItem}" Click="SidebarItem_Click"/>
-                    <Button Tag="performance" Content="📊  Monitor de CPU &amp; Memória" Style="{StaticResource SidebarItem}" Click="SidebarItem_Click"/>
-                    <Button Tag="storage" Content="💾  Armazenamento &amp; Arquivos" Style="{StaticResource SidebarItem}" Click="SidebarItem_Click"/>
-                    <Button Tag="tela" Content="🖐️  Testes de Tela &amp; Sensores" Style="{StaticResource SidebarItem}" Click="SidebarItem_Click"/>
-                    <Button Tag="apps" Content="📦  Gerenciador de Apps" Style="{StaticResource SidebarItem}" Click="SidebarItem_Click"/>
-                    <Button Tag="terminal" Content="⌨️  Terminal &amp; Shell ADB" Style="{StaticResource SidebarItem}" Click="SidebarItem_Click"/>
-                    <Button Tag="logcat" Content="📜  Analisador de Logcat" Style="{StaticResource SidebarItem}" Click="SidebarItem_Click"/>
-                    <Button Tag="relatorios" Content="📄  Relatórios de Diagnóstico" Style="{StaticResource SidebarItem}" Click="SidebarItem_Click"/>
-                    <Button Tag="ferramentas" Content="🧰  Ferramentas &amp; Utilitários" Style="{StaticResource SidebarItem}" Click="SidebarItem_Click"/>
-                    <Button Tag="config" Content="⚙️  Configurações" Style="{StaticResource SidebarItem}" Click="SidebarItem_Click"/>
-                </StackPanel>
-            </Border>
-
-            <!-- Coluna esquerda: informações do aparelho -->
-            <Border Grid.Column="1" Style="{StaticResource Card}" Padding="14" Margin="0,0,10,0" VerticalAlignment="Stretch">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
-
-                    <TextBlock Grid.Row="0" Text="Informações do Dispositivo" Style="{StaticResource SectionTitle}"/>
-                    <TextBlock Grid.Row="1" Text="Dados lidos diretamente do aparelho via ADB." Style="{StaticResource MutedText}" Margin="0,2,0,10"/>
-
-                    <!-- Ilustração técnica do tablet -->
-                    <Border Grid.Row="2" Background="#0B0B12" CornerRadius="10" Padding="10" Margin="0,0,0,12">
-                        <Grid HorizontalAlignment="Center">
-                            <!-- Tabletl -->
-                            <Border Width="110" Height="150" CornerRadius="14" Background="#1B1B2B" BorderBrush="#4C1D95" BorderThickness="2">
-                                <Border CornerRadius="10" Background="#0E1420" BorderBrush="#312E81" BorderThickness="1" Margin="6">
-                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                                        <TextBlock Text="TACE" Foreground="#A78BFA" FontSize="16" FontWeight="Bold"/>
-                                        <TextBlock Text="DIAGNÓSTICO" Foreground="#64748B" FontSize="8"/>
+                        <!-- Ilustracao tecnica -->
+                        <Border Grid.Row="1" Background="#0A0E1E" BorderBrush="#232A4C" BorderThickness="1" CornerRadius="11" Height="106" Margin="0,0,0,7">
+                            <Canvas Width="210" Height="104" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Border Canvas.Left="8" Canvas.Top="10" Width="126" Height="82" CornerRadius="8" Background="#101B2E" BorderBrush="#3B4F7A" BorderThickness="2">
+                                    <Grid Margin="8">
+                                        <StackPanel VerticalAlignment="Center">
+                                            <Rectangle Height="4" RadiusX="2" RadiusY="2" Fill="#2A4666" Margin="0,0,34,6"/>
+                                            <Rectangle Height="4" RadiusX="2" RadiusY="2" Fill="#23808A" Opacity="0.75" Margin="0,0,14,6"/>
+                                            <Rectangle Height="4" RadiusX="2" RadiusY="2" Fill="#2A4666" Margin="0,0,48,6"/>
+                                            <Rectangle Height="4" RadiusX="2" RadiusY="2" Fill="#2A4666" Margin="0,0,26,0"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                                <Border Canvas.Left="142" Canvas.Top="20" Width="46" Height="76" CornerRadius="8" Background="#121A2B" BorderBrush="#475569" BorderThickness="2">
+                                    <StackPanel VerticalAlignment="Center" Margin="6">
+                                        <Rectangle Height="3" RadiusX="1.5" RadiusY="1.5" Fill="#334155" Margin="0,0,8,5"/>
+                                        <Rectangle Height="3" RadiusX="1.5" RadiusY="1.5" Fill="#334155" Margin="0,0,18,5"/>
+                                        <Rectangle Height="3" RadiusX="1.5" RadiusY="1.5" Fill="#334155" Margin="0,0,12,0"/>
                                     </StackPanel>
                                 </Border>
-                            </Border>
-                            <!-- Canto / botão home -->
-                            <Ellipse Width="8" Height="8" Fill="#475569" Margin="0,8,0,0"/>
-                        </Grid>
-                    </Border>
-
-                    <!-- Lista de informações -->
-                    <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
-                        <ItemsControl x:Name="ListInfo">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <Grid Margin="0,4">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="150"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock Grid.Column="0" Text="{Binding Label}" Foreground="#8B98A7" FontSize="11" VerticalAlignment="Center"/>
-                                        <TextBlock Grid.Column="1" Text="{Binding Value}" Style="{StaticResource ValueText}" VerticalAlignment="Center"/>
-                                    </Grid>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                    </ScrollViewer>
-                </Grid>
-            </Border>
-
-            <!-- Coluna do meio: monitores de desempenho -->
-            <Border Grid.Column="2" Style="{StaticResource Card}" Padding="14" Margin="0,0,10,0" VerticalAlignment="Stretch">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
-
-                    <TextBlock Grid.Row="0" Text="Monitores de Desempenho" Style="{StaticResource SectionTitle}"/>
-                    <TextBlock Grid.Row="1" Text="Tempo real via ADB." Style="{StaticResource MutedText}" Margin="0,2,0,10"/>
-
-                    <!-- Gauges CPU / RAM / GPU -->
-                    <Grid Grid.Row="2" Margin="0,0,0,10">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <!-- CPU -->
-                        <Border Grid.Column="0" Style="{StaticResource CardAlt}" Padding="8" Margin="0,0,4,0">
-                            <StackPanel HorizontalAlignment="Center">
-                                <Ellipse Width="64" Height="64" Fill="#0E1420" Stroke="#22D3EE" StrokeThickness="2" HorizontalAlignment="Center">
-                                    <Ellipse.Effect>
-                                        <DropShadowEffect Color="#22D3EE" BlurRadius="8" Opacity="0.4" ShadowDepth="0"/>
-                                    </Ellipse.Effect>
-                                </Ellipse>
-                                <TextBlock x:Name="TxtCpuPct" Text="—" Foreground="#22D3EE" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,6,0,0"/>
-                                <TextBlock Text="CPU" Foreground="#8B98A7" FontSize="11" HorizontalAlignment="Center"/>
-                                <TextBlock x:Name="TxtCpuMin" Text="Mín: — | Máx: —" Foreground="#6E7681" FontSize="9" HorizontalAlignment="Center" Margin="0,2,0,0"/>
-                                <ProgressBar x:Name="PgbCpu" Height="6" Maximum="100" Value="0" Margin="0,6,0,0" Background="#0B0B12" Foreground="#22D3EE"/>
-                            </StackPanel>
-                        </Border>
-
-                        <!-- RAM -->
-                        <Border Grid.Column="1" Style="{StaticResource CardAlt}" Padding="8" Margin="4,0,4,0">
-                            <StackPanel HorizontalAlignment="Center">
-                                <Ellipse Width="64" Height="64" Fill="#0E1420" Stroke="#3B82F6" StrokeThickness="2" HorizontalAlignment="Center">
-                                    <Ellipse.Effect>
-                                        <DropShadowEffect Color="#3B82F6" BlurRadius="8" Opacity="0.4" ShadowDepth="0"/>
-                                    </Ellipse.Effect>
-                                </Ellipse>
-                                <TextBlock x:Name="TxtRamPct" Text="—" Foreground="#3B82F6" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,6,0,0"/>
-                                <TextBlock Text="Memória" Foreground="#8B98A7" FontSize="11" HorizontalAlignment="Center"/>
-                                <TextBlock x:Name="TxtRamMin" Text="Mín: — | Máx: —" Foreground="#6E7681" FontSize="9" HorizontalAlignment="Center" Margin="0,2,0,0"/>
-                                <ProgressBar x:Name="PgbRam" Height="6" Maximum="100" Value="0" Margin="0,6,0,0" Background="#0B0B12" Foreground="#3B82F6"/>
-                            </StackPanel>
-                        </Border>
-
-                        <!-- GPU -->
-                        <Border Grid.Column="2" Style="{StaticResource CardAlt}" Padding="8" Margin="4,0,0,0">
-                            <StackPanel HorizontalAlignment="Center">
-                                <Ellipse Width="64" Height="64" Fill="#0E1420" Stroke="#A78BFA" StrokeThickness="2" HorizontalAlignment="Center">
-                                    <Ellipse.Effect>
-                                        <DropShadowEffect Color="#A78BFA" BlurRadius="8" Opacity="0.4" ShadowDepth="0"/>
-                                    </Ellipse.Effect>
-                                </Ellipse>
-                                <TextBlock x:Name="TxtGpuPct" Text="—" Foreground="#A78BFA" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,6,0,0"/>
-                                <TextBlock Text="GPU" Foreground="#8B98A7" FontSize="11" HorizontalAlignment="Center"/>
-                                <TextBlock x:Name="TxtGpuMin" Text="Mín: — | Máx: —" Foreground="#6E7681" FontSize="9" HorizontalAlignment="Center" Margin="0,2,0,0"/>
-                                <ProgressBar x:Name="PgbGpu" Height="6" Maximum="100" Value="0" Margin="0,6,0,0" Background="#0B0B12" Foreground="#A78BFA"/>
-                            </StackPanel>
-                        </Border>
-                    </Grid>
-
-                    <!-- Throttling / temperatura -->
-                    <Border Grid.Row="3" Style="{StaticResource CardAlt}" Padding="12">
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="*"/>
-                            </Grid.RowDefinitions>
-
-                            <Grid Grid.Row="0">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <StackPanel Grid.Column="0">
-                                    <TextBlock Text="Throttling da CPU &amp; Temperatura" Foreground="#8B98A7" FontSize="11" FontWeight="SemiBold"/>
-                                    <TextBlock x:Name="TxtTemp" Text="— °C" Foreground="#E6EDF3" FontSize="22" FontWeight="Bold" Margin="0,2,0,0"/>
-                                </StackPanel>
-                                <Border Grid.Column="1" x:Name="TempStatusBadge" Background="#0F2A1A" BorderBrush="#276749" BorderThickness="1" CornerRadius="6" Padding="8,4" VerticalAlignment="Center">
-                                    <TextBlock x:Name="TxtTempStatus" Text="—" Foreground="#3FB950" FontSize="10" FontWeight="Bold"/>
-                                </Border>
-                            </Grid>
-
-                            <TextBlock Grid.Row="1" x:Name="TxtThrottleStatus" Text="CPU Throttling: —" Foreground="#6E7681" FontSize="10" Margin="0,6,0,0"/>
-                            <TextBlock Grid.Row="2" x:Name="TxtTempLimits" Text="Limites: 32.0°C / 41.5°C" Foreground="#6E7681" FontSize="9" Margin="0,2,0,0"/>
-
-                            <Canvas Grid.Row="3" Margin="0,8,0,0" Background="#08080F">
-                                <Polyline x:Name="TmpChart" Stroke="#22D3EE" StrokeThickness="1.5" Fill="Transparent"/>
+                                <Ellipse Canvas.Left="72" Canvas.Top="38" Width="30" Height="30" Fill="#0E1626" Stroke="#38BDF8" StrokeThickness="2"/>
+                                <Line Canvas.Left="98" Canvas.Top="64" X1="0" Y1="0" X2="11" Y2="11" Stroke="#38BDF8" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
                             </Canvas>
-                        </Grid>
-                    </Border>
-                </Grid>
-            </Border>
+                        </Border>
 
-            <!-- Coluna direita: matriz de testes -->
-            <Border Grid.Column="3" Style="{StaticResource Card}" Padding="14" VerticalAlignment="Stretch">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
-
-                    <Grid Grid.Row="0">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0" Text="Matriz de Testes" Style="{StaticResource SectionTitle}"/>
-                        <TextBlock Grid.Column="1" x:Name="TxtTempo" Text="Tempo: —" Foreground="#8B98A7" FontSize="11" VerticalAlignment="Center"/>
+                        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <ItemsControl x:Name="ListInfo">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,0,0,1.5">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Label, StringFormat={}{0}:}" Foreground="#8B95B8" FontSize="10" VerticalAlignment="Top" Margin="0,0,4,0"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding Value}" Foreground="#EDF2FF" FontSize="10.5" FontWeight="SemiBold" TextWrapping="Wrap" LineHeight="14"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
                     </Grid>
-                    <TextBlock Grid.Row="1" Text="Verificações automatizadas no equipamento." Style="{StaticResource MutedText}" Margin="0,2,0,8"/>
+                </Border>
 
-                    <!-- Resumo + ações -->
-                    <Grid Grid.Row="2" Margin="0,0,0,10">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
+                <!-- ===== Monitores de Desempenho ===== -->
+                <Border Grid.Column="1" Style="{StaticResource Card}" Padding="14,12" Margin="0,0,10,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
 
-                        <Grid Grid.Column="0">
+                        <TextBlock Grid.Row="0" Text="Monitores de Desempenho em Tempo Real" Style="{StaticResource SectionTitle}" Margin="0,0,0,8" TextTrimming="CharacterEllipsis" ToolTip="Monitores de Desempenho em Tempo Real"/>
+
+                        <!-- Gauges -->
+                        <Grid Grid.Row="1" Margin="0,0,0,10">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <Border Grid.Column="0" Background="#0F2A1A" BorderBrush="#276749" BorderThickness="1" CornerRadius="6" Padding="6" Margin="0,0,4,0">
-                                <StackPanel>
-                                    <TextBlock Text="PASSOU" Foreground="#22C55E" FontSize="9" FontWeight="Bold"/>
-                                    <TextBlock x:Name="TxtPasou" Text="0" Foreground="#22C55E" FontSize="18" FontWeight="Bold"/>
+
+                            <!-- CPU -->
+                            <Border Grid.Column="0" Style="{StaticResource CardSoft}" Padding="8,10,8,8" Margin="0,0,5,0">
+                                <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Center">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Grid Width="116" Height="116" HorizontalAlignment="Center">
+                                        <Ellipse Width="116" Height="116" Stroke="#1D4852" StrokeThickness="10" Fill="Transparent"/>
+                                        <Ellipse x:Name="RingCpu" Width="116" Height="116" Stroke="#2DD4BF" StrokeThickness="10" Fill="Transparent" StrokeDashCap="Flat" RenderTransformOrigin="0.5,0.5">
+                                            <Ellipse.Effect>
+                                                <DropShadowEffect Color="#2DD4BF" BlurRadius="10" Opacity="0.55" ShadowDepth="0"/>
+                                            </Ellipse.Effect>
+                                            <Ellipse.RenderTransform>
+                                                <RotateTransform Angle="-90"/>
+                                            </Ellipse.RenderTransform>
+                                        </Ellipse>
+                                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <TextBlock x:Name="TxtCpuPct" Text="—" Foreground="#2DD4BF" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <TextBlock Text="Uso de CPU" Foreground="#EDF2FF" FontSize="12.5" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,7,0,0"/>
+                                    <TextBlock x:Name="TxtCpuMinMax" Text="Mín: — | Máx: —" Foreground="#8B95B8" FontSize="9.5" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                    <ItemsControl x:Name="CoreBars" Height="36" Margin="0,8,0,0">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <UniformGrid Rows="1"/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Width="9" Height="{Binding BarHeight}" VerticalAlignment="Bottom" HorizontalAlignment="Center" CornerRadius="2">
+                                                    <Border.Background>
+                                                        <LinearGradientBrush StartPoint="0,1" EndPoint="0,0">
+                                                            <GradientStop Color="#0E7490" Offset="0"/>
+                                                            <GradientStop Color="#2DD4BF" Offset="1"/>
+                                                        </LinearGradientBrush>
+                                                    </Border.Background>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <TextBlock x:Name="TxtCpuCores" Text="—" Foreground="#8B95B8" FontSize="9.5" HorizontalAlignment="Center" Margin="0,3,0,0"/>
                                 </StackPanel>
+                                </Viewbox>
                             </Border>
-                            <Border Grid.Column="1" Background="#2A1416" BorderBrush="#7A2A30" BorderThickness="1" CornerRadius="6" Padding="6" Margin="0,0,4,0">
-                                <StackPanel>
-                                    <TextBlock Text="FALHAS" Foreground="#EF4446" FontSize="9" FontWeight="Bold"/>
-                                    <TextBlock x:Name="TxtFalhas" Text="0" Foreground="#EF4446" FontSize="18" FontWeight="Bold"/>
+
+                            <!-- RAM -->
+                            <Border Grid.Column="1" Style="{StaticResource CardSoft}" Padding="8,10,8,8" Margin="5,0,5,0">
+                                <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Center">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Grid Width="116" Height="116" HorizontalAlignment="Center">
+                                        <Ellipse Width="116" Height="116" Stroke="#332A62" StrokeThickness="10" Fill="Transparent"/>
+                                        <Ellipse x:Name="RingRam" Width="116" Height="116" Stroke="#8B5CF6" StrokeThickness="10" Fill="Transparent" StrokeDashCap="Flat" RenderTransformOrigin="0.5,0.5">
+                                            <Ellipse.Effect>
+                                                <DropShadowEffect Color="#8B5CF6" BlurRadius="10" Opacity="0.55" ShadowDepth="0"/>
+                                            </Ellipse.Effect>
+                                            <Ellipse.RenderTransform>
+                                                <RotateTransform Angle="-90"/>
+                                            </Ellipse.RenderTransform>
+                                        </Ellipse>
+                                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <TextBlock x:Name="TxtRamUsed" Text="—" Foreground="#A78BFA" FontSize="19" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                            <TextBlock x:Name="TxtRamTotal" Text="/ — GB" Foreground="#8B95B8" FontSize="10" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <TextBlock Text="Uso de Memória" Foreground="#EDF2FF" FontSize="12.5" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,7,0,0"/>
+                                    <TextBlock x:Name="TxtRamDetail" Text="— / —" Foreground="#A78BFA" FontSize="11" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock x:Name="TxtRamMinMax" Text="Mín: — | Máx: —" Foreground="#8B95B8" FontSize="9.5" HorizontalAlignment="Center" Margin="0,2,0,0"/>
                                 </StackPanel>
+                                </Viewbox>
                             </Border>
-                            <Border Grid.Column="2" Background="#2A2414" BorderBrush="#7A672A" BorderThickness="1" CornerRadius="6" Padding="6" Margin="4,0,0,0">
-                                <StackPanel>
-                                    <TextBlock Text="PENDENTES" Foreground="#F59E0B" FontSize="9" FontWeight="Bold"/>
-                                    <TextBlock x:Name="TxtPendentes" Text="0" Foreground="#F59E0B" FontSize="18" FontWeight="Bold"/>
+
+                            <!-- GPU -->
+                            <Border Grid.Column="2" Style="{StaticResource CardSoft}" Padding="8,10,8,8" Margin="5,0,0,0">
+                                <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Center">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Grid Width="116" Height="116" HorizontalAlignment="Center">
+                                        <Ellipse Width="116" Height="116" Stroke="#1D4863" StrokeThickness="10" Fill="Transparent"/>
+                                        <Ellipse x:Name="RingGpu" Width="116" Height="116" Stroke="#38BDF8" StrokeThickness="10" Fill="Transparent" StrokeDashCap="Flat" RenderTransformOrigin="0.5,0.5">
+                                            <Ellipse.Effect>
+                                                <DropShadowEffect Color="#38BDF8" BlurRadius="10" Opacity="0.55" ShadowDepth="0"/>
+                                            </Ellipse.Effect>
+                                            <Ellipse.RenderTransform>
+                                                <RotateTransform Angle="-90"/>
+                                            </Ellipse.RenderTransform>
+                                        </Ellipse>
+                                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <TextBlock x:Name="TxtGpuPct" Text="—" Foreground="#38BDF8" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <TextBlock Text="Uso de GPU" Foreground="#EDF2FF" FontSize="12.5" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,7,0,0"/>
+                                    <TextBlock x:Name="TxtGpuMinMax" Text="Mín: — | Máx: —" Foreground="#8B95B8" FontSize="9.5" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                    <Canvas x:Name="GpuChart" Height="38" Margin="0,8,0,0" Background="#080C14" ClipToBounds="True" SizeChanged="GpuChart_SizeChanged"/>
                                 </StackPanel>
+                                </Viewbox>
                             </Border>
                         </Grid>
 
-                        <StackPanel Grid.Column="1" Orientation="Horizontal">
-                            <Button x:Name="BtnExecutar" Style="{StaticResource PrimaryBtn}" Click="BtnExecutar_Click" IsEnabled="False">▶ Executar Completo</Button>
-                            <Button x:Name="BtnParar" Style="{StaticResource SecondaryBtn}" Click="BtnParar_Click" Margin="6,0,0,0" IsEnabled="False" Foreground="#F87171" BorderBrush="#F87171">■ Parar [ESC]</Button>
-                        </StackPanel>
+                        <!-- Throttling e temperatura -->
+                        <Border Grid.Row="2" Style="{StaticResource CardSoft}" Padding="10,8" ClipToBounds="True">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Text="Throttling da CPU e Temperatura" Foreground="#EDF2FF" FontSize="12.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                <Grid Grid.Row="1" Margin="0,6,0,0" ClipToBounds="True">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1.35*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Canvas x:Name="TmpChart" Grid.Column="0" Margin="0,0,10,0" Background="#080C14" ClipToBounds="True"
+                                            VerticalAlignment="Stretch" HorizontalAlignment="Stretch" SizeChanged="TmpChart_SizeChanged"/>
+                                    <Viewbox Grid.Column="1" Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Stretch" VerticalAlignment="Center">
+                                        <StackPanel HorizontalAlignment="Left">
+                                            <TextBlock x:Name="TxtTempLine" Text="— °C • —" Foreground="#34D399" FontSize="18" FontWeight="Bold"/>
+                                            <TextBlock x:Name="TxtTempLimits" Text="(Mín — | Máx —)" Foreground="#8B95B8" FontSize="9.5" Margin="0,2,0,0"/>
+                                            <TextBlock x:Name="TxtThrottleStatus" Text="CPU Throttling: —" Foreground="#34D399" FontSize="12.5" FontWeight="SemiBold" Margin="0,8,0,0"/>
+                                            <TextBlock x:Name="TxtStability" Text="(—% Estabilidade)" Foreground="#8B95B8" FontSize="9.5" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                    </Viewbox>
+                                </Grid>
+                            </Grid>
+                        </Border>
                     </Grid>
+                </Border>
 
-                    <Grid Grid.Row="3">
-                        <ListBox x:Name="ListResults"
-                                 Background="Transparent" BorderThickness="0"
+                <!-- ===== Matriz de Testes ===== -->
+                <Border Grid.Column="2" Style="{StaticResource Card}" Padding="14,12">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Text="Matriz de Testes e Diagnósticos" Style="{StaticResource SectionTitle}" Margin="0,0,0,6"/>
+
+                        <ListBox x:Name="ListResults" Grid.Row="1" Background="Transparent" BorderThickness="0"
                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                 ItemContainerStyle="{StaticResource ResultItemStyle}"
                                  SelectionChanged="ListResults_SelectionChanged">
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
-                                    <Grid Margin="0,3">
+                                    <Grid Margin="0,1">
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="110"/>
+                                            <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <Border Grid.Column="0" CornerRadius="6" Padding="8,4" HorizontalAlignment="Left" VerticalAlignment="Center" Background="{Binding StatusBrush}">
-                                            <TextBlock Text="{Binding Status}" Foreground="#0B0B13" FontSize="9" FontWeight="Bold"/>
+                                        <Border Grid.Column="0" Background="{Binding StatusBg}" BorderBrush="{Binding StatusBorder}" BorderThickness="1" CornerRadius="7" Padding="8,4" Width="104" Margin="0,0,10,0" VerticalAlignment="Center">
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                <TextBlock Text="{Binding StatusGlyph}" Foreground="{Binding StatusFg}" FontSize="10.5" Margin="0,0,4,0" VerticalAlignment="Center"/>
+                                                <TextBlock Text="{Binding Status}" Foreground="{Binding StatusFg}" FontSize="9.5" FontWeight="Bold" VerticalAlignment="Center"/>
+                                            </StackPanel>
                                         </Border>
-                                        <StackPanel Grid.Column="1">
-                                            <TextBlock Text="{Binding Nome}" Foreground="#E6EDF3" FontSize="12" FontWeight="SemiBold"/>
-                                            <TextBlock Text="{Binding Detalhe}" Foreground="#8B98A7" FontSize="11" Margin="0,2,0,0" TextWrapping="Wrap"/>
-                                        </StackPanel>
+                                        <TextBlock Grid.Column="1" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Detalhe}">
+                                            <Run Text="{Binding Nome, Mode=OneWay}" Foreground="#EDF2FF" FontSize="12" FontWeight="SemiBold"/>
+                                            <Run Text="{Binding DetailSuffix, Mode=OneWay}" Foreground="#8B95B8" FontSize="11.5"/>
+                                        </TextBlock>
                                     </Grid>
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
                         </ListBox>
 
-                        <TextBlock x:Name="TxtResultsEmpty" Text="Nenhum teste executado. Selecione o equipamento e clique em Executar Completo." Foreground="#6E7681" FontSize="12" Margin="12,24,0,0" Visibility="Visible" IsHitTestVisible="False"/>
+                        <Button x:Name="BtnExecutar" Grid.Row="2" Style="{StaticResource GradientActionBtn}" Click="BtnExecutar_Click" Margin="0,10,0,0">
+                            <Button.Background>
+                                <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                                    <GradientStop Color="#7C3AED" Offset="0"/>
+                                    <GradientStop Color="#4F46E5" Offset="0.5"/>
+                                    <GradientStop Color="#22D3EE" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Button.Background>
+                            <TextBlock Text="Executar Diagnóstico Completo" TextWrapping="Wrap" TextAlignment="Center"/>
+                        </Button>
                     </Grid>
-                </Grid>
-            </Border>
-        </Grid>
+                </Border>
+            </Grid>
+            <!-- ===== Rodape: Bateria + Atalhos (sem console) ===== -->
+            <Grid x:Name="GridDashboardFooter" Grid.Row="2">
+                <!-- Bateria + atalhos - largura total -->
+                <Border Style="{StaticResource Card}" Padding="14,12">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
 
-        <!-- ===== Rodapé: console + bateria/atalhos ===== -->
-        <Border Grid.Row="3" Style="{StaticResource Card}" Padding="14">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="460"/>
-                </Grid.ColumnDefinitions>
+                        <Grid Grid.Row="0">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                <Button x:Name="BtnAbrirPasta" Style="{StaticResource SmallSecondaryBtn}" Click="BtnAbrirPasta_Click" Margin="0,0,6,0" ToolTip="Abre a pasta de registros do aparelho (nome, número de série e MAC)">Pasta do Aparelho</Button>
+                                <Button x:Name="BtnHistorico" Style="{StaticResource SmallSecondaryBtn}" Click="BtnHistorico_Click" ToolTip="Exibe no console os últimos testes registrados deste aparelho">Histórico</Button>
+                            </StackPanel>
+                            <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="#12142B" BorderBrush="#4A3B8C" BorderThickness="1" CornerRadius="8" Padding="12,6">
+                                <TextBlock x:Name="TxtBatteryPill" Text="Status da Bateria: —" Foreground="#E6ECFA" FontSize="11.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+                            </Border>
+                        </Grid>
 
-                <!-- Console ADB / Logcat -->
-                <StackPanel Grid.Column="0">
-                    <TextBlock Text="Console ADB &amp; Logcat" Style="{StaticResource SectionTitle}" Margin="0,0,0,8"/>
+                        <UniformGrid Grid.Row="1" Columns="4" Rows="2" Margin="0,10,0,0" VerticalAlignment="Center">
+                            <Button x:Name="BtnF1" Style="{StaticResource ShortcutCardBtn}" Click="BtnF1_Click" BorderBrush="#2DD4BF" Foreground="#5EEAD4" ToolTip="Executar todos os testes">
+                                <Button.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#123A36" Offset="0"/>
+                                        <GradientStop Color="#0E1A1C" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Button.Background>
+                                <TextBlock Text="[F1] Diagnóstico Completo" TextWrapping="Wrap" TextAlignment="Center"/>
+                            </Button>
+                            <Button x:Name="BtnF2" Style="{StaticResource ShortcutCardBtn}" Click="BtnF2_Click" BorderBrush="#F59E0B" Foreground="#FBBF24" ToolTip="Executar teste de CPU e RAM">
+                                <Button.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#3A2A12" Offset="0"/>
+                                        <GradientStop Color="#1A140C" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Button.Background>
+                                <TextBlock Text="[F2] Testar CPU &amp; RAM" TextWrapping="Wrap" TextAlignment="Center"/>
+                            </Button>
+                            <Button x:Name="BtnF3" Style="{StaticResource ShortcutCardBtn}" Click="BtnF3_Click" BorderBrush="#A78BFA" Foreground="#C4B5FD" ToolTip="Executar teste de tela e touch">
+                                <Button.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#2B1B4D" Offset="0"/>
+                                        <GradientStop Color="#151024" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Button.Background>
+                                <TextBlock Text="[F3] Testar Tela &amp; Touch" TextWrapping="Wrap" TextAlignment="Center"/>
+                            </Button>
+                            <Button x:Name="BtnF4" Style="{StaticResource ShortcutCardBtn}" Click="BtnF4_Click" BorderBrush="#38BDF8" Foreground="#7DD3FC" ToolTip="Executar teste de sensores">
+                                <Button.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#142C4A" Offset="0"/>
+                                        <GradientStop Color="#0E1622" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Button.Background>
+                                <TextBlock Text="[F4] Testar Sensores" TextWrapping="Wrap" TextAlignment="Center"/>
+                            </Button>
+                            <Button x:Name="BtnF5" Style="{StaticResource ShortcutCardBtn}" Click="BtnF5_Click" BorderBrush="#F87171" Foreground="#FCA5A5" ToolTip="Executar teste de bateria e carga">
+                                <Button.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#3A171A" Offset="0"/>
+                                        <GradientStop Color="#1A0E10" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Button.Background>
+                                <TextBlock Text="[F5] Testar Bateria &amp; Carga" TextWrapping="Wrap" TextAlignment="Center"/>
+                            </Button>
+                            <Button x:Name="BtnF6" Style="{StaticResource ShortcutCardBtn}" Click="BtnF6_Click" BorderBrush="#FACC15" Foreground="#FDE047" ToolTip="Executar testes de câmera e áudio">
+                                <Button.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#3A3112" Offset="0"/>
+                                        <GradientStop Color="#1A160C" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Button.Background>
+                                <TextBlock Text="[F6] Testar Câmera &amp; Áudio" TextWrapping="Wrap" TextAlignment="Center"/>
+                            </Button>
+                            <Button x:Name="BtnF8" Style="{StaticResource ShortcutCardBtn}" Click="BtnF8_Click" BorderBrush="#34D399" Foreground="#6EE7B7" ToolTip="Executar teste de armazenamento">
+                                <Button.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#123A2A" Offset="0"/>
+                                        <GradientStop Color="#0C1A14" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Button.Background>
+                                <TextBlock Text="[F8] Testar Armazenamento" TextWrapping="Wrap" TextAlignment="Center"/>
+                            </Button>
+                            <Button x:Name="BtnStop" Style="{StaticResource ShortcutCardBtn}" Click="BtnStop_Click" BorderBrush="#EF4444" Foreground="#FCA5A5" ToolTip="Parar execução dos testes">
+                                <Button.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#3A171A" Offset="0"/>
+                                        <GradientStop Color="#1A0E10" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Button.Background>
+                                <TextBlock TextAlignment="Center" TextWrapping="Wrap"><Run Text="Parar Testes"/><LineBreak/><Run Text="[ESC / ESPAÇO]" FontSize="9" FontWeight="Normal"/></TextBlock>
+                            </Button>
+                        </UniformGrid>
+                    </Grid>
+                </Border>
+            </Grid>
 
-                    <!-- Abas -->
-                    <Grid Margin="0,0,0,8">
+            <!-- ===== Paginas dos submenus do menu lateral ===== -->
+            <Grid x:Name="PageHost" Grid.Row="1" Grid.RowSpan="2" Background="#090B18" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Cabecalho da pagina -->
+                <Border Grid.Row="0" Style="{StaticResource Card}" Padding="16,12" Margin="0,0,0,10">
+                    <Grid>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <Button Grid.Column="0" x:Name="BtnTabLogcat" Content="Logcat (Geral)" Style="{StaticResource ConsoleTab}" Click="BtnTabLogcat_Click"/>
-                        <Button Grid.Column="1" x:Name="BtnTabTerminal" Content="Terminal ADB" Style="{StaticResource ConsoleTab}" Click="BtnTabTerminal_Click"/>
-                        <Button Grid.Column="2" x:Name="BtnTabDumpsys" Content="Dumpsys Battery" Style="{StaticResource ConsoleTab}" Click="BtnTabDumpsys_Click"/>
-                        <Button Grid.Column="3" x:Name="BtnTabProcessos" Content="Processos" Style="{StaticResource ConsoleTab}" Click="BtnTabProcessos_Click"/>
-                    </Grid>
-
-                    <TextBox x:Name="TxtConsole" Height="110" Background="#08080F" Foreground="#C9D1D9"
-                             BorderBrush="#23233A" BorderThickness="1" FontFamily="Consolas" FontSize="11"
-                             TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
-                             IsReadOnly="True" AcceptsReturn="True"
-                             Text="Selecione um equipamento e execute o diagnóstico para ver a saída."/>
-
-                    <Grid Margin="0,8,0,0">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <TextBox x:Name="TxtCmd" Grid.Column="0" Height="32" Background="#0B0B12" Foreground="#E6EDF3"
-                                 BorderBrush="#2A2A40" BorderThickness="1" FontFamily="Consolas" FontSize="11"
-                                 Text="adb shell dumpsys battery" VerticalContentAlignment="Center"/>
-                        <Button Grid.Column="1" x:Name="BtnEnviar" Style="{StaticResource PrimaryBtn}" Click="BtnEnviar_Click" Margin="6,0,0,0" Padding="12,6">Enviar</Button>
-                        <Button Grid.Column="2" x:Name="BtnLimparConsole" Style="{StaticResource SecondaryBtn}" Click="BtnLimparConsole_Click" Margin="6,0,0,0" Padding="12,6">Limpar</Button>
-                        <Button Grid.Column="3" x:Name="BtnExportar" Style="{StaticResource SecondaryBtn}" Click="BtnExportar_Click" Margin="6,0,0,0" Padding="12,6">Exportar</Button>
+                        <Button Grid.Column="0" x:Name="BtnPageBack" Style="{StaticResource PageSecondaryBtn}" Click="BtnPageBack_Click" ToolTip="Voltar ao Dashboard" Margin="0,0,12,0">← Dashboard</Button>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                            <TextBlock x:Name="TxtPageTitle" Text="Dashboard" Foreground="#EDF2FF" FontSize="18" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock x:Name="TxtPageSubtitle" Text="" Foreground="#8B95B8" FontSize="11" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                        <Border Grid.Column="2" Background="#0B0D1D" BorderBrush="#2B2650" BorderThickness="1" CornerRadius="8" Padding="10,6" VerticalAlignment="Center">
+                            <TextBlock x:Name="TxtPageDevice" Text="Nenhum dispositivo conectado" Foreground="#A78BFA" FontSize="11" FontWeight="SemiBold" MaxWidth="360" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+                        </Border>
                     </Grid>
-                </StackPanel>
+                </Border>
 
-                <!-- Resumo da bateria + atalhos -->
-                <StackPanel Grid.Column="1" Margin="14,0,0,0">
-                    <TextBlock Text="Resumo da Bateria" Style="{StaticResource SectionTitle}" Margin="0,0,0,6"/>
-                    <Border Style="{StaticResource CardAlt}" Padding="10" Margin="0,0,0,10">
-                        <TextBlock x:Name="TxtBatterySummary" Text="—" Foreground="#C9D1D9" FontSize="11" TextWrapping="Wrap"/>
+                <Grid Grid.Row="1">
+                    <!-- ===== 1. Informacoes do Dispositivo ===== -->
+                    <Border x:Name="PageInfo" Style="{StaticResource Card}" Padding="16,14" Visibility="Collapsed">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="BtnPageInfoRefresh" Style="{StaticResource PagePrimaryBtn}" Click="BtnPageInfoRefresh_Click">Atualizar</Button>
+                                    <Button x:Name="BtnPageInfoCopy" Style="{StaticResource PageSecondaryBtn}" Click="BtnPageInfoCopy_Click">Copiar</Button>
+                                    <Button x:Name="BtnPageInfoExport" Style="{StaticResource PageSecondaryBtn}" Click="BtnPageInfoExport_Click" Margin="0">Exportar</Button>
+                                </StackPanel>
+                                <TextBlock Text="Identificação completa, hardware, build e rede do aparelho" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                            </DockPanel>
+                            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                <ItemsControl x:Name="ListPageInfo">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="#0B0D1D" BorderBrush="#1F1D3D" BorderThickness="0,0,0,1" Padding="8,5">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="230"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{Binding Label}" Foreground="#8B95B8" FontSize="11.5"/>
+                                                    <TextBlock Grid.Column="1" Text="{Binding Value}" Foreground="#EDF2FF" FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </Grid>
                     </Border>
 
-                    <TextBlock Text="Atalhos de Teste" Style="{StaticResource SectionTitle}" Margin="0,0,0,6"/>
+                    <!-- ===== 2. Diagnostico de Bateria ===== -->
+                    <Border x:Name="PageBattery" Style="{StaticResource Card}" Padding="16,14" Visibility="Collapsed">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="BtnPageBatteryRefresh" Style="{StaticResource PagePrimaryBtn}" Click="BtnPageBatteryRefresh_Click">Atualizar</Button>
+                                    <Button x:Name="BtnPageBatteryTest" Style="{StaticResource PagePrimaryBtn}" Click="BtnPageBatteryTest_Click">Teste de Desgaste</Button>
+                                    <Button x:Name="BtnPageBatteryExport" Style="{StaticResource PageSecondaryBtn}" Click="BtnPageBatteryExport_Click" Margin="0">Exportar</Button>
+                                </StackPanel>
+                                <TextBlock Text="Diagnóstico de Bateria" Style="{StaticResource SectionTitle}" VerticalAlignment="Center"/>
+                            </DockPanel>
+                            <Border Grid.Row="1" Style="{StaticResource CardSoft}" Padding="14,12" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock x:Name="TxtPageBatterySummary" Text="—" Foreground="#E6ECFA" FontSize="16" FontWeight="Bold" TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="TxtPageBatteryStatus" Text="Selecione um equipamento para consultar a bateria." Foreground="#8B95B8" FontSize="11.5" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Border>
+                            <TextBox x:Name="TxtPageBatteryRaw" Grid.Row="2" Style="{StaticResource PageOutputBox}"/>
+                        </Grid>
+                    </Border>
 
-                    <UniformGrid x:Name="GridShortcuts" Columns="4" Rows="2">
-                        <Button Style="{StaticResource ShortcutBtn}" Foreground="#22D3EE" BorderBrush="#22D3EE" Click="BtnF1_Click">[F1] Completo</Button>
-                        <Button Style="{StaticResource ShortcutBtn}" Foreground="#F59E0B" BorderBrush="#F59E0B" Click="BtnF2_Click">[F2] CPU &amp; RAM</Button>
-                        <Button Style="{StaticResource ShortcutBtn}" Foreground="#38BDF8" BorderBrush="#38BDF8" Click="BtnF3_Click">[F3] Tela &amp; Touch</Button>
-                        <Button Style="{StaticResource ShortcutBtn}" Foreground="#A78BFA" BorderBrush="#A78BFA" Click="BtnF4_Click">[F4] Sensores</Button>
-                        <Button Style="{StaticResource ShortcutBtn}" Foreground="#F87171" BorderBrush="#F87171" Click="BtnF5_Click">[F5] Bateria &amp; Carga</Button>
-                        <Button Style="{StaticResource ShortcutBtn}" Foreground="#FBBF24" BorderBrush="#FBBF24" Click="BtnF6_Click">[F6] Câmera &amp; Áudio</Button>
-                        <Button Style="{StaticResource ShortcutBtn}" Foreground="#34D399" BorderBrush="#34D399" Click="BtnF8_Click">[F8] Armazenamento</Button>
-                        <Button Style="{StaticResource ShortcutBtn}" Foreground="#F87171" BorderBrush="#F87171" Click="BtnStop_Click">■ Parar [ESC/ESP]</Button>
-                    </UniformGrid>
-                </StackPanel>
+                    <!-- ===== 3. Monitor de CPU e Memoria ===== -->
+                    <Border x:Name="PagePerformance" Style="{StaticResource Card}" Padding="16,14" Visibility="Collapsed">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="BtnPagePerfRefresh" Style="{StaticResource PagePrimaryBtn}" Click="BtnPagePerfRefresh_Click">Atualizar</Button>
+                                    <Button x:Name="BtnPagePerfExport" Style="{StaticResource PageSecondaryBtn}" Click="BtnPagePerfExport_Click" Margin="0">Exportar</Button>
+                                </StackPanel>
+                                <TextBlock Text="Monitor de CPU &amp; Memória" Style="{StaticResource SectionTitle}" VerticalAlignment="Center"/>
+                            </DockPanel>
+                            <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,10">
+                                <Border Style="{StaticResource CardSoft}" Padding="12,10" Margin="0,0,8,0">
+                                    <StackPanel>
+                                        <TextBlock Text="USO DE CPU" Foreground="#8B95B8" FontSize="10" FontWeight="SemiBold"/>
+                                        <TextBlock x:Name="TxtPagePerfCpu" Text="—" Foreground="#2DD4BF" FontSize="22" FontWeight="Bold" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource CardSoft}" Padding="12,10" Margin="8,0,8,0">
+                                    <StackPanel>
+                                        <TextBlock Text="MEMÓRIA RAM" Foreground="#8B95B8" FontSize="10" FontWeight="SemiBold"/>
+                                        <TextBlock x:Name="TxtPagePerfRam" Text="—" Foreground="#A78BFA" FontSize="22" FontWeight="Bold" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource CardSoft}" Padding="12,10" Margin="8,0,8,0">
+                                    <StackPanel>
+                                        <TextBlock Text="TEMPERATURA" Foreground="#8B95B8" FontSize="10" FontWeight="SemiBold"/>
+                                        <TextBlock x:Name="TxtPagePerfTemp" Text="—" Foreground="#34D399" FontSize="22" FontWeight="Bold" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource CardSoft}" Padding="12,10" Margin="8,0,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="USO DE GPU" Foreground="#8B95B8" FontSize="10" FontWeight="SemiBold"/>
+                                        <TextBlock x:Name="TxtPagePerfGpu" Text="—" Foreground="#38BDF8" FontSize="22" FontWeight="Bold" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                            </UniformGrid>
+                            <TextBox x:Name="TxtPagePerfOut" Grid.Row="2" Style="{StaticResource PageOutputBox}"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- ===== 4. Armazenamento e Arquivos ===== -->
+                    <Border x:Name="PageStorage" Style="{StaticResource Card}" Padding="16,14" Visibility="Collapsed">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="BtnPageStorageRefresh" Style="{StaticResource PagePrimaryBtn}" Click="BtnPageStorageRefresh_Click">Atualizar</Button>
+                                    <Button x:Name="BtnPageStorageSpeed" Style="{StaticResource PagePrimaryBtn}" Click="BtnPageStorageSpeed_Click">Teste de Velocidade</Button>
+                                    <Button x:Name="BtnPageStorageExport" Style="{StaticResource PageSecondaryBtn}" Click="BtnPageStorageExport_Click" Margin="0">Exportar</Button>
+                                </StackPanel>
+                                <TextBlock Text="Armazenamento &amp; Arquivos" Style="{StaticResource SectionTitle}" VerticalAlignment="Center"/>
+                            </DockPanel>
+                            <Border Grid.Row="1" Style="{StaticResource CardSoft}" Padding="12,10" Margin="0,0,0,10">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Caminho no aparelho:" Foreground="#8B95B8" FontSize="11.5" VerticalAlignment="Center"/>
+                                    <TextBox Grid.Column="1" x:Name="TxtPageStoragePath" Style="{StaticResource PageInputBox}" Text="/sdcard" Height="30" Margin="10,0" KeyDown="TxtPageStoragePath_KeyDown"/>
+                                    <Button Grid.Column="2" x:Name="BtnPageStorageList" Style="{StaticResource PageSecondaryBtn}" Click="BtnPageStorageList_Click" Margin="0">Listar Arquivos</Button>
+                                </Grid>
+                            </Border>
+                            <TextBox x:Name="TxtPageStorageOut" Grid.Row="2" Style="{StaticResource PageOutputBox}"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- ===== 5. Testes de Tela e Sensores ===== -->
+                    <Border x:Name="PageScreen" Style="{StaticResource Card}" Padding="16,14" Visibility="Collapsed">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <WrapPanel Grid.Row="0" Margin="0,0,0,8">
+                                <Button x:Name="BtnPageScreenTouch" Style="{StaticResource PagePrimaryBtn}" Click="BtnPageScreenTouch_Click">Testar Tela &amp; Touchscreen</Button>
+                                <Button x:Name="BtnPageScreenSensors" Style="{StaticResource PagePrimaryBtn}" Click="BtnPageScreenSensors_Click">Calibração de Sensores</Button>
+                                <Button x:Name="BtnPageScreenGps" Style="{StaticResource PagePrimaryBtn}" Click="BtnPageScreenGps_Click">Teste de GPS</Button>
+                                <Button x:Name="BtnPageScreenVibra" Style="{StaticResource PagePrimaryBtn}" Click="BtnPageScreenVibra_Click">Motor de Vibração</Button>
+                                <Button x:Name="BtnPageScreenRefresh" Style="{StaticResource PageSecondaryBtn}" Click="BtnPageScreenRefresh_Click" Margin="0">Atualizar Dados</Button>
+                            </WrapPanel>
+                            <Border Grid.Row="1" Style="{StaticResource CardSoft}" Padding="14,12" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock Text="Leitura atual de tela, sensores, localização e conectividade" Foreground="#8B95B8" FontSize="10.5" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="TxtPageScreenSummary" Text="Selecione um equipamento para consultar." Foreground="#E6ECFA" FontSize="12" FontWeight="SemiBold" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Border>
+                            <TextBox x:Name="TxtPageScreenOut" Grid.Row="2" Style="{StaticResource PageOutputBox}"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- ===== 6. Gerenciador de Apps ===== -->
+                    <Border x:Name="PageApps" Style="{StaticResource Card}" Padding="16,14" Visibility="Collapsed">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <DockPanel Grid.Row="0" Margin="0,0,0,8">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="BtnPageAppsList" Style="{StaticResource PagePrimaryBtn}" Click="BtnPageAppsList_Click">Listar</Button>
+                                    <Button x:Name="BtnPageAppsDetails" Style="{StaticResource PageSecondaryBtn}" Click="BtnPageAppsDetails_Click">Detalhes</Button>
+                                    <Button x:Name="BtnPageAppsExport" Style="{StaticResource PageSecondaryBtn}" Click="BtnPageAppsExport_Click" Margin="0">Exportar Lista</Button>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="Gerenciador de Apps" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                                    <ComboBox x:Name="CmbPageAppsFilter" Width="130" Height="30" SelectedIndex="0" Background="#12142B" Foreground="#E6EDF3" BorderBrush="#2C2C55" FontSize="11" VerticalContentAlignment="Center" Margin="0,0,8,0">
+                                        <ComboBoxItem Content="Terceiros" Background="#12142B" Foreground="#E6EDF3"/>
+                                        <ComboBoxItem Content="Sistema" Background="#12142B" Foreground="#E6EDF3"/>
+                                        <ComboBoxItem Content="Todos" Background="#12142B" Foreground="#E6EDF3"/>
+                                    </ComboBox>
+                                    <TextBox x:Name="TxtPageAppsSearch" Style="{StaticResource PageInputBox}" Width="220" Height="30" ToolTip="Filtre por nome do pacote" KeyDown="TxtPageAppsSearch_KeyDown"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <TextBlock Grid.Row="1" x:Name="TxtPageAppsCount" Text="Clique em Listar para carregar os aplicativos do aparelho." Foreground="#8B95B8" FontSize="11" Margin="0,0,0,8" TextWrapping="Wrap"/>
+                            <Grid Grid.Row="2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1*"/>
+                                    <ColumnDefinition Width="1.2*"/>
+                                </Grid.ColumnDefinitions>
+                                <ListBox Grid.Column="0" x:Name="ListPageApps" Background="#070A16" Foreground="#D5DDF2" BorderBrush="#252552" BorderThickness="1" FontFamily="Consolas" FontSize="11.5" ScrollViewer.HorizontalScrollBarVisibility="Auto"/>
+                                <TextBox Grid.Column="1" x:Name="TxtPageAppsOut" Style="{StaticResource PageOutputBox}" Margin="10,0,0,0"/>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <!-- ===== 7. Terminal e Shell ADB ===== -->
+                    <Border x:Name="PageTerminal" Style="{StaticResource Card}" Padding="16,14" Visibility="Collapsed">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <WrapPanel Grid.Row="0" Margin="0,0,0,4">
+                                <TextBlock Text="Terminal &amp; Shell ADB" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" Margin="0,0,16,6"/>
+                                <Button Style="{StaticResource PageSecondaryBtn}" Content="Propriedades do Produto" Tag="getprop | grep -E 'ro.product|ro.build.version' | head -n 40" Click="BtnPageTermPreset_Click"/>
+                                <Button Style="{StaticResource PageSecondaryBtn}" Content="Pacotes de Terceiros" Tag="pm list packages -3" Click="BtnPageTermPreset_Click"/>
+                                <Button Style="{StaticResource PageSecondaryBtn}" Content="Rede / IP" Tag="ip addr" Click="BtnPageTermPreset_Click"/>
+                                <Button Style="{StaticResource PageSecondaryBtn}" Content="Processos" Tag="ps -A | head -n 40" Click="BtnPageTermPreset_Click"/>
+                                <Button Style="{StaticResource PageSecondaryBtn}" Content="Bateria" Tag="dumpsys battery" Click="BtnPageTermPreset_Click"/>
+                                <Button Style="{StaticResource PageSecondaryBtn}" Content="Armazenamento" Tag="df -h" Click="BtnPageTermPreset_Click"/>
+                            </WrapPanel>
+                            <RichTextBox x:Name="RtbPageTerminal" Grid.Row="1" Background="#070A16" Foreground="#D5DDF2"
+                                         BorderBrush="#252552" BorderThickness="1" FontFamily="Consolas" FontSize="11.5"
+                                         IsReadOnly="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                                         Padding="4" IsDocumentEnabled="False" Margin="0,0,0,8"/>
+                            <Grid Grid.Row="2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox Grid.Column="0" x:Name="TxtPageTermCmd" Style="{StaticResource PageInputBox}" Height="32" VerticalContentAlignment="Center" KeyDown="TxtPageTermCmd_KeyDown" ToolTip="Digite um comando shell (ex.: getprop ro.product.model) ou adb shell ..."/>
+                                <Button Grid.Column="1" x:Name="BtnPageTermRun" Style="{StaticResource PagePrimaryBtn}" Click="BtnPageTermRun_Click" Margin="6,0,0,0">Executar</Button>
+                                <Button Grid.Column="2" x:Name="BtnPageTermClear" Style="{StaticResource PageSecondaryBtn}" Click="BtnPageTermClear_Click" Margin="4,0,0,0">Limpar</Button>
+                                <Button Grid.Column="3" x:Name="BtnPageTermExport" Style="{StaticResource PageSecondaryBtn}" Click="BtnPageTermExport_Click" Margin="4,0,0,0">Exportar</Button>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <!-- ===== 8. Analisador de Logcat ===== -->
+                    <Border x:Name="PageLogcat" Style="{StaticResource Card}" Padding="16,14" Visibility="Collapsed">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <DockPanel Grid.Row="0" Margin="0,0,0,8">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="BtnPageLogcatApply" Style="{StaticResource PagePrimaryBtn}" Click="BtnPageLogcatApply_Click">Aplicar Filtro</Button>
+                                    <Button x:Name="BtnPageLogcatRefresh" Style="{StaticResource PagePrimaryBtn}" Click="BtnPageLogcatRefresh_Click">Atualizar</Button>
+                                    <Button x:Name="BtnPageLogcatExport" Style="{StaticResource PageSecondaryBtn}" Click="BtnPageLogcatExport_Click" Margin="0">Exportar</Button>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="Analisador de Logcat" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                                    <ComboBox x:Name="CmbPageLogcatLevel" Width="125" Height="30" SelectedIndex="0" Background="#12142B" Foreground="#E6EDF3" BorderBrush="#2C2C55" FontSize="11" VerticalContentAlignment="Center" Margin="0,0,8,0">
+                                        <ComboBoxItem Content="Todos" Background="#12142B" Foreground="#E6EDF3"/>
+                                        <ComboBoxItem Content="ERRO" Background="#12142B" Foreground="#F87171"/>
+                                        <ComboBoxItem Content="AVISO" Background="#12142B" Foreground="#FBBF24"/>
+                                        <ComboBoxItem Content="INFO" Background="#12142B" Foreground="#7DD3FC"/>
+                                        <ComboBoxItem Content="DEBUG" Background="#12142B" Foreground="#22D3EE"/>
+                                        <ComboBoxItem Content="VERBOSO" Background="#12142B" Foreground="#98A2C0"/>
+                                    </ComboBox>
+                                    <TextBox x:Name="TxtPageLogcatSearch" Style="{StaticResource PageInputBox}" Width="260" Height="30" ToolTip="Buscar texto nas linhas do logcat" KeyDown="TxtPageLogcatSearch_KeyDown"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <TextBlock Grid.Row="1" x:Name="TxtPageLogcatSummary" Text="Clique em Atualizar para carregar o logcat do aparelho." Foreground="#8B95B8" FontSize="11" Margin="0,0,0,8" TextWrapping="Wrap"/>
+                            <RichTextBox x:Name="RtbPageLogcat" Grid.Row="2" Background="#070A16" Foreground="#D5DDF2"
+                                         BorderBrush="#252552" BorderThickness="1" FontFamily="Consolas" FontSize="10.5"
+                                         IsReadOnly="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                                         Padding="4" IsDocumentEnabled="False"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- ===== 9. Relatorios de Diagnostico ===== -->
+                    <Border x:Name="PageReports" Style="{StaticResource Card}" Padding="16,14" Visibility="Collapsed">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="BtnPageReportsRefresh" Style="{StaticResource PagePrimaryBtn}" Click="BtnPageReportsRefresh_Click">Atualizar</Button>
+                                    <Button x:Name="BtnPageReportsOpen" Style="{StaticResource PageSecondaryBtn}" Click="BtnPageReportsOpen_Click">Abrir Pasta</Button>
+                                    <Button x:Name="BtnPageReportsSave" Style="{StaticResource PageSecondaryBtn}" Click="BtnPageReportsSave_Click">Salvar Estado Atual</Button>
+                                    <Button x:Name="BtnPageReportsExport" Style="{StaticResource PageSecondaryBtn}" Click="BtnPageReportsExport_Click" Margin="0">Exportar Console</Button>
+                                </StackPanel>
+                                <TextBlock Text="Relatórios de Diagnóstico" Style="{StaticResource SectionTitle}" VerticalAlignment="Center"/>
+                            </DockPanel>
+                            <Border Grid.Row="1" Style="{StaticResource CardSoft}" Padding="14,12" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock Text="Pasta do aparelho" Foreground="#8B95B8" FontSize="10.5" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="TxtPageReportsPath" Text="—" Foreground="#EDF2FF" FontSize="12" FontWeight="SemiBold" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="TxtPageReportsSummary" Text="Selecione um equipamento para consultar os registros." Foreground="#A78BFA" FontSize="11" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Border>
+                            <TextBox x:Name="TxtPageReportsOut" Grid.Row="2" Style="{StaticResource PageOutputBox}"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- ===== 10. Ferramentas e Utilitarios ===== -->
+                    <Border x:Name="PageTools" Style="{StaticResource Card}" Padding="16,14" Visibility="Collapsed">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="BtnPageToolsCopy" Style="{StaticResource PageSecondaryBtn}" Click="BtnPageToolsCopy_Click">Copiar</Button>
+                                    <Button x:Name="BtnPageToolsExport" Style="{StaticResource PageSecondaryBtn}" Click="BtnPageToolsExport_Click" Margin="0">Exportar</Button>
+                                </StackPanel>
+                                <TextBlock Text="Ferramentas &amp; Utilitários" Style="{StaticResource SectionTitle}" VerticalAlignment="Center"/>
+                            </DockPanel>
+                            <WrapPanel Grid.Row="1" Margin="0,0,0,2">
+                                <Button Style="{StaticResource PageSecondaryBtn}" Content="Info USB" Tag="dumpsys usb | head -n 40" Click="BtnPageTool_Click"/>
+                                <Button Style="{StaticResource PageSecondaryBtn}" Content="Rede / IP" Tag="ip addr; echo; ip route" Click="BtnPageTool_Click"/>
+                                <Button Style="{StaticResource PageSecondaryBtn}" Content="Tela" Tag="wm size; wm density" Click="BtnPageTool_Click"/>
+                                <Button Style="{StaticResource PageSecondaryBtn}" Content="Uptime / Carga CPU" Tag="uptime; echo; cat /proc/loadavg" Click="BtnPageTool_Click"/>
+                                <Button Style="{StaticResource PageSecondaryBtn}" Content="Build / Produto" Tag="getprop | grep -E 'ro.build|ro.product' | head -n 50" Click="BtnPageTool_Click"/>
+                                <Button Style="{StaticResource PageSecondaryBtn}" Content="Sensores" Tag="dumpsys sensorservice | head -n 60" Click="BtnPageTool_Click"/>
+                                <Button Style="{StaticResource PageSecondaryBtn}" Content="Memória" Tag="dumpsys meminfo | head -n 40" Click="BtnPageTool_Click"/>
+                                <Button Style="{StaticResource PageSecondaryBtn}" Content="Propriedades de Energia" Tag="dumpsys power | head -n 40" Click="BtnPageTool_Click"/>
+                            </WrapPanel>
+                            <TextBox x:Name="TxtPageToolsOut" Grid.Row="2" Style="{StaticResource PageOutputBox}" Text="Selecione uma ferramenta acima para executar o comando ADB correspondente no aparelho."/>
+                        </Grid>
+                    </Border>
+                </Grid>
             </Grid>
-        </Border>
+
+
+        </Grid>
     </Grid>
 </UserControl>

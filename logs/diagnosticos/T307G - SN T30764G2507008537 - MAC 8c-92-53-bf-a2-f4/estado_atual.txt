@@ -1,0 +1,20 @@
+TACE - Estado Atual do Diagnostico
+Aparelho : T307G
+Serial   : T30764G2507008537
+MAC      : 8c-92-53-bf-a2-f4
+Atualizado em : 2026-12-18 10:56:53
+----------------------------------------------------------------
+[PENDENTE] 01. Qualidade Conexão ADB — Não executado
+[PASSOU] 02. Tela & Touchscreen — Resolução 600x1024, densidade 160, touchscreen detectado.
+[PENDENTE] 03. Desgaste da Bateria — Não executado
+[PENDENTE] 04. Estresse de CPU & Frequência — Não executado
+[PENDENTE] 05. Velocidade Leitura/Escrita — Não executado
+[PASSOU] 06. Calibração de Sensores — 2 sensor(es) detectado(s) pelo sensorservice.
+[PENDENTE] 07. Áudio & Microfone Loopback — Não executado
+[PENDENTE] 08. Foco da Câmera & Flash — Não executado
+[NÃO FEITO] 09. Teste de GPS & Localização — Localização desativada no aparelho (location_mode='0').
+[PENDENTE] 10. Latência Bluetooth & Wi-Fi — Não executado
+[FALHA] 11. Motor de Vibração / Háptico — Serviço de vibração não respondeu via dumpsys vibrator.
+[PENDENTE] 12. Porta USB Power Delivery — Não executado
+----------------------------------------------------------------
+Resumo: 2 PASSOU | 9 PENDENTE/NÃO FEITO | 1 FALHA/ERRO

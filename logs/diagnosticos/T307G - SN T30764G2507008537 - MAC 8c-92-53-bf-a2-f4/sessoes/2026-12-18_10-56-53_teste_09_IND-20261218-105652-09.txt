@@ -1,0 +1,17 @@
+TACE - Relatório de Diagnóstico
+Execução   : IND-20261218-105652-09
+Tipo       : TESTE INDIVIDUAL — Teste de GPS & Localização
+Data/Hora  : 2026-12-18 10:56:53
+Aparelho   : T307G (Positivo)
+Serial     : T30764G2507008537
+MAC        : 8c-92-53-bf-a2-f4
+Duração    : 0.2s
+Pasta      : C:\Users\Administrator\Documents\innov\TACE\logs\diagnosticos\T307G - SN T30764G2507008537 - MAC 8c-92-53-bf-a2-f4
+========================================================================
+[NÃO FEITO] 09. Teste de GPS & Localização (237 ms) — Localização desativada no aparelho (location_mode='0').
+------------------------------------------------------------------------
+Saída:
+0
+null
+false
+

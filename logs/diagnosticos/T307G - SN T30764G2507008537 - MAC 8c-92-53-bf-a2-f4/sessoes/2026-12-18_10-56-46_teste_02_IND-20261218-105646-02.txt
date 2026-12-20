@@ -1,0 +1,56 @@
+TACE - Relatório de Diagnóstico
+Execução   : IND-20261218-105646-02
+Tipo       : TESTE INDIVIDUAL — Tela & Touchscreen
+Data/Hora  : 2026-12-18 10:56:46
+Aparelho   : T307G (Positivo)
+Serial     : T30764G2507008537
+MAC        : 8c-92-53-bf-a2-f4
+Duração    : 0.4s
+Pasta      : C:\Users\Administrator\Documents\innov\TACE\logs\diagnosticos\T307G - SN T30764G2507008537 - MAC 8c-92-53-bf-a2-f4
+========================================================================
+[PASSOU] 02. Tela & Touchscreen (421 ms) — Resolução 600x1024, densidade 160, touchscreen detectado.
+------------------------------------------------------------------------
+Saída:
+Physical size: 600x1024
+Physical density: 160
+add device 1: /dev/input/event5
+  name:     "sunxi-keyboard"
+  events:
+    KEY (0001): KEY_VOLUMEDOWN        KEY_VOLUMEUP         
+  input props:
+    <none>
+add device 2: /dev/input/event4
+  name:     "MH248"
+  events:
+    KEY (0001): KEY_SLEEP             KEY_WAKEUP           
+  input props:
+    <none>
+add device 3: /dev/input/event3
+  name:     "gslX680"
+  events:
+    KEY (0001): BTN_TOUCH            
+    ABS (0003): ABS_MT_TOUCH_MAJOR    : value 0, min 0, max 255, fuzz 0, flat 0, resolution 0
+                ABS_MT_WIDTH_MAJOR    : value 0, min 0, max 200, fuzz 0, flat 0, resolution 0
+                ABS_MT_POSITION_X     : value 0, min 0, max 1024, fuzz 0, flat 0, resolution 0
+                ABS_MT_POSITION_Y     : value 0, min 0, max 600, fuzz 0, flat 0, resolution 0
+                ABS_MT_TRACKING_ID    : value 0, min 0, max 11, fuzz 0, flat 0, resolution 0
+  input props:
+    INPUT_PROP_DIRECT
+add device 4: /dev/input/event2
+  name:     "sc7a20"
+  events:
+    REL (0002): REL_X                 REL_Y                 REL_Z                
+  input props:
+    <none>
+add device 5: /dev/input/event1
+  name:     "audiocodec Headphones"
+  events:
+    KEY (0001): KEY_VOLUMEDOWN        KEY_VOLUMEUP          KEY_MEDIA             KEY_VOICECOMMAND     
+    SW  (0005): SW_HEADPHONE_INSERT   SW_MICROPHONE_INSERT 
+  input props:
+    <none>
+add device 6: /dev/input/event0
+  name:     "axp2202-pek"
+  events:
+    KEY (0001): KEY_POWER            
+

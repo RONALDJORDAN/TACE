@@ -1,0 +1,17 @@
+TACE - Perfil do Aparelho
+Atualizado em : 2026-12-18 11:06:42
+Modelo        : T307G
+Serial        : T30764G2507008537
+MAC           : 8c:92:53:bf:a2:f4
+----------------------------------------------------------------
+Nome do Dispositivo: Positivo T307G
+Marca: Positivo
+Modelo: T307G
+Número de Série: T30764G2507008537
+Endereço MAC (Wi-Fi): 8c:92:53:bf:a2:f4
+Versão do Android: Android 14 (API 34)
+Processador (CPU): A523 Octa-Core
+Memória RAM: 2,8 GB (0,9 GB em uso)
+Armazenamento: 54 GB (8,0 GB em uso)
+Status Root: Não (User Build)
+Conexão ADB: USB • Autorizado

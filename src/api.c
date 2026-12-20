@@ -291,14 +291,22 @@ DllExport int Engine_ExecuteF5_TabMulti(const char* serial, const char* apk_path
 
 // [Terminal] ExecuÃ§Ã£o Livre de Shell
 DllExport void Engine_RunAdbShell(const char* serial, const char* command, char* out_log, int max_len) {
-    char args[512];
+    if (!out_log || max_len <= 0) return;
+    if (!serial || !command) {
+        strncpy(out_log, "Nenhuma resposta do ADB", (size_t)(max_len - 1));
+        out_log[max_len - 1] = '\0';
+        return;
+    }
+    char args[2048];
     snprintf(args, sizeof(args), "-s %s shell %s", serial, command);
     char* out = adb_exec(args);
     if (out) {
-        strncpy(out_log, out, max_len - 1);
+        strncpy(out_log, out, (size_t)(max_len - 1));
+        out_log[max_len - 1] = '\0';
         free(out);
     } else {
-        strncpy(out_log, "Nenhuma resposta do ADB", max_len - 1);
+        strncpy(out_log, "Nenhuma resposta do ADB", (size_t)(max_len - 1));
+        out_log[max_len - 1] = '\0';
     }
 }
 

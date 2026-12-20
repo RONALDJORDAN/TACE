@@ -2034,3 +2034,24 @@ O **InnoAI** é o motor de inteligência e automação visual da Plataforma Inno
 - **Comportamento:** lista de testes e throttling esticam/rolam internamente; header/statusbar/rodapé sempre visíveis; preenche a janela (MainWindow Maximized).
 - **Build validado:** TESTE v`17.12.2026.1552` e RELEASE v`17.12.2026.1554` — zero warnings/errors; app inicia sem crash. Auditorias em `docs/registros/2026-12-17/15-51` e `15-54`.
 - **Notas:** validação visual final exige aberto na tela (ambiente headless aqui); sem alteração no motor C.
+
+### [2026-12-19 10:45] - Módulo Diagnóstico: console ADB/Logcat removido do Dashboard, submódulos renomeados e executável renomeado para TACE
+- **Motivo:** O console embutido no Dashboard apresentava falhas/instabilidade quando um tablet era conectado ao ADB; o Analisador de Logcat e o Terminal continuam nas subpáginas do menu lateral.
+- **`src/ui/Views/DiagnosticoView.xaml`:** Removed the console card from the Dashboard footer; the footer now contains only **Status da Bateria** (Pasta do Aparelho/Histórico + pílula de bateria) and the shortcuts `[F1]`–`[F8]`/Parar. Subpáginas **Terminal ADB** and **Logcat** remain intact in the `PageHost`.
+- **`src/ui/Views/DiagnosticoView.xaml.cs`:**
+  - Removed all console UI code from the Dashboard (`AtualizarAbas`, `BtnTabLogcat`, `BtnTabTerminal`, `BtnTabDumpsys`, `BtnTabProcessos`, `SelectConsoleTab`, `TabCommand`, `LoadConsoleTabAsync`, `BtnEnviar_Click`, `EnviarComandoAtualAsync`, `TxtCmd_KeyDown`, `BtnLimparConsole_Click`, `_consoleTab`, `_consoleLoadedSerial`, and the auto-Logcat load block).
+  - `AppendConsole`/`ClearConsole` now operate only on the internal `_consoleBuffer` (no `RtbConsole`).
+  - `NormalizeDeviceCommand`/`RunConsoleCommandAsync` maintained for the quick actions (Reiniciar/Print).
+  - `BtnHistorico_Click` now shows the last 40 tests in a `MessageBox` instead of an invisible console.
+- **`src/ui/Views/DiagnosticoView.Subpages.cs`:**
+  - Removed the `PageConfig` subpage (no longer present in the restored XAML Dashboard), including `ConfigDiagnosticoPath`, `CarregarConfigDiagnostico`, `AtualizarTextosConfig`, and handlers `ChkPageConfig_*`/`BtnPageConfig_*` and `case "config"`.
+  - Removed duplicate methods `ValorOuTraco` and `ParseWifiIp` (maintained in `DiagnosticoView.xaml.cs`).
+- **`src/ui/BotRpaUI.csproj`:** `<AssemblyName>TACEui</AssemblyName>` → `<AssemblyName>TACE</AssemblyName>`.
+- **`scripts/scripts de controle/ControleGeral.bat`:** All 7 occurrences of `TACEui.exe` → `TACE.exe` (taskkill, copy, sign_file, release output).
+- **`scripts/scripts de controle/BotRPA.iss`:** `#define AppExe "TACEui.exe"` → `"TACE.exe"`; taskkill `/IM TACEui.exe /T` → `/IM TACE.exe /T`.
+- **Simplified submodule names** (more user-friendly, less technical jargon): Informações do Dispositivo → **Informações do Aparelho**; Diagnóstico de Bateria → **Bateria**; Monitor de CPU & Memória → **CPU e Memória**; Armazenamento & Arquivos → **Armazenamento**; Testes de Tela & Sensores → **Tela e Sensores**; Gerenciador de Apps → **Aplicativos**; Terminal & Shell ADB → **Terminal ADB**; Analisador de Logcat → **Logcat**; Relatórios de Diagnóstico → **Diagnósticos**; Ferramentas & Utilitários → **Ferramentas**; Configurações → **removida**.
+- **Build:** `dotnet build src/ui/BotRpaUI.csproj -c Debug` → 0 avisos/0 erros. Build TESTE oficial `ControleGeral.bat 1` → versão `20.12.2026.1019` — 0 warnings/0 errors; auditoria em `docs/registros/2026-12-20/10-19_Plataforma_TACE_DESKTOP_BUILD`.
+- **Status:** App starts without crash (`data\output\TACE.exe`), and the 10 remaining submodules (Informações do Aparelho, Bateria, CPU e Memória, Armazenamento, Tela e Sensores, Aplicativos, Terminal ADB, Logcat, Diagnósticos, Ferramentas) are functional with simplified, user-friendly names.
+
+--- 
+*Nota: Durante o trabalho o diretório de trabalho foi resetado por um processo concorrente; os arquivos do módulo foram restaurados dos snapshots do OpenCode antes de aplicar as alterações acima.*

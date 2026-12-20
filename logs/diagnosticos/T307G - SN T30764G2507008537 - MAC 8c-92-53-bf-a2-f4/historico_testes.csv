@@ -1,0 +1,5 @@
+﻿DataHora;Execucao;Tipo;Aparelho;Serial;MAC;Teste;Status;DuracaoMs;Detalhe
+2026-12-18 10:56:46;IND-20261218-105646-02;INDIVIDUAL;T307G;T30764G2507008537;8c-92-53-bf-a2-f4;Tela & Touchscreen;PASSOU;421;Resolução 600x1024, densidade 160, touchscreen detectado.
+2026-12-18 10:56:51;IND-20261218-105651-06;INDIVIDUAL;T307G;T30764G2507008537;8c-92-53-bf-a2-f4;Calibração de Sensores;PASSOU;146;2 sensor(es) detectado(s) pelo sensorservice.
+2026-12-18 10:56:52;IND-20261218-105652-09;INDIVIDUAL;T307G;T30764G2507008537;8c-92-53-bf-a2-f4;Teste de GPS & Localização;NÃO FEITO;237;Localização desativada no aparelho (location_mode='0').
+2026-12-18 10:56:53;IND-20261218-105653-11;INDIVIDUAL;T307G;T30764G2507008537;8c-92-53-bf-a2-f4;Motor de Vibração / Háptico;FALHA;171;Serviço de vibração não respondeu via dumpsys vibrator.

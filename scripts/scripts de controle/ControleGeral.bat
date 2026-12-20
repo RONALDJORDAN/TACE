@@ -112,7 +112,7 @@ echo ========================================================
 call :gen_version
 
 :: Encerra qualquer instancia da UI para liberar o executavel
-taskkill /F /IM TACEui.exe /T 2>nul
+taskkill /F /IM TACE.exe /T 2>nul
 
 :: PATH do GCC instalado pelo WinGet (garante que gcc sempre e encontrado)
 set "PATH=%PATH%;%USERPROFILE%\AppData\Local\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\mingw64\bin;C:\ProgramData\mingw64\mingw64\bin"
@@ -138,7 +138,7 @@ if %GCC_ERR% neq 0 (
 :: Compilar a Interface Grafica em C# WPF (.NET 8)
 echo [*] Compilando TACEUI (C# WPF) Self-Contained Offline...
 :: Reforca o encerramento da UI (pode ter sido reaberta durante o build)
-taskkill /F /IM TACEui.exe /T 2>nul
+taskkill /F /IM TACE.exe /T 2>nul
 cd /d "%ROOT_DIR%\src\ui"
 >> "..\..\%AUDIT_DIR%\build.log" echo --- dotnet publish ---
 "C:\Program Files\dotnet\dotnet.exe" publish BotRpaUI.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o ..\..\data\output\ >> "..\..\%AUDIT_DIR%\build.log" 2>&1
@@ -171,7 +171,7 @@ if exist "tools\reverse_tethering\gnirehtet.exe" (
 echo.
 echo [+] Compilacao concluida com sucesso!
 echo [+] Motor     : data\output\BotEngine.dll
-echo [+] Interface : data\output\TACEui.exe
+echo [+] Interface : data\output\TACE.exe
 echo [+] Auditoria : %AUDIT_DIR%
 echo [i] Para zipar os registros, use a opcao [9] no menu.
 
@@ -198,7 +198,7 @@ if errorlevel 1 (
 )
 
 :: 2. Assina os binarios antes de empacotar (o release e o instalador herdam)
-call :sign_file "data\output\TACEui.exe"
+call :sign_file "data\output\TACE.exe"
 call :sign_file "data\output\BotEngine.dll"
 
 :: 3. Prepara a pasta de Release
@@ -209,7 +209,7 @@ mkdir "%RELEASE_DIR%"
 
 :: 4. Copia Executavel e Motor DLL
 echo [*] Copiando binarios...
-copy /y "data\output\TACEui.exe"  "%RELEASE_DIR%\" >nul
+copy /y "data\output\TACE.exe"  "%RELEASE_DIR%\" >nul
 copy /y "data\output\BotEngine.dll" "%RELEASE_DIR%\" >nul
 
 :: 5. Copia Dependencias Estruturais (SEM tools\mingw64)
@@ -286,7 +286,7 @@ if exist "TACE_Release\config\version.txt" set /p RELEASE_VER=<"TACE_Release\con
 set "CURRENT_VER="
 if exist "config\version.txt" set /p CURRENT_VER=<"config\version.txt"
 
-if not exist "TACE_Release\TACEui.exe" (
+if not exist "TACE_Release\TACE.exe" (
     echo [*] Pacote Release ausente. Executando Build RELEASE primeiro...
     call :build_release
     if errorlevel 1 (
@@ -304,8 +304,8 @@ if not exist "TACE_Release\TACEui.exe" (
     )
 )
 
-if not exist "TACE_Release\TACEui.exe" (
-    echo [ERRO] Pacote nao encontrado: TACE_Release\TACEui.exe
+if not exist "TACE_Release\TACE.exe" (
+    echo [ERRO] Pacote nao encontrado: TACE_Release\TACE.exe
     echo        Rode a opcao [2] Build RELEASE manualmente.
     call :pause_if_interativo
     exit /b 1

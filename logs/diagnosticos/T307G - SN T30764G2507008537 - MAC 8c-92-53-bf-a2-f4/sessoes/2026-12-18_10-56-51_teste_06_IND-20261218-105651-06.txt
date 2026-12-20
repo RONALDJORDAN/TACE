@@ -1,0 +1,35 @@
+TACE - Relatório de Diagnóstico
+Execução   : IND-20261218-105651-06
+Tipo       : TESTE INDIVIDUAL — Calibração de Sensores
+Data/Hora  : 2026-12-18 10:56:51
+Aparelho   : T307G (Positivo)
+Serial     : T30764G2507008537
+MAC        : 8c-92-53-bf-a2-f4
+Duração    : 0.1s
+Pasta      : C:\Users\Administrator\Documents\innov\TACE\logs\diagnosticos\T307G - SN T30764G2507008537 - MAC 8c-92-53-bf-a2-f4
+========================================================================
+[PASSOU] 06. Calibração de Sensores (146 ms) — 2 sensor(es) detectado(s) pelo sensorservice.
+------------------------------------------------------------------------
+Saída:
+Captured at: 10:56:54.761
+Sensor Device:
+Total 2 h/w sensors, 2 running 0 disabled clients:
+Sensor List:
+0x00000001) lis7a20 detect Accelerometer | SL              | ver: 1 | type: android.sensor.accelerometer(1) | perm: n/a | flags: 0x00000000
+	continuous | minRate=1.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x00000002) lis7a20 detect Accelerometer uncalibrated | SL              | ver: 1 | type: android.sensor.accelerometer_uncalibrated(35) | perm: n/a | flags: 0x00000000
+	continuous | minRate=1.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | 
+Fusion States:
+9-axis fusion disabled (0 clients), gyro-rate= 200.00Hz, q=< 0, 0, 0, 0 > (0), b=< 0, 0, 0 >
+game fusion(no mag) disabled (0 clients), gyro-rate= 200.00Hz, q=< 0, 0, 0, 0 > (0), b=< 0, 0, 0 >
+geomag fusion (no gyro) disabled (0 clients), gyro-rate= 200.00Hz, q=< 0, 0, 0, 0 > (0), b=< 0, 0, 0 >
+Recent Sensor events:
+Active sensors:
+Socket Buffer size = 39 events
+WakeLock Status: not held 
+Mode : NORMAL
+Sensor Privacy: disabled
+0 active connections
+0 direct connections
+Previous Registrations:
+

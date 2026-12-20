@@ -55,8 +55,8 @@ namespace TACEUI
             // Atualiza a visibilidade da barra de navegação para exibir apenas a interface de monitor escolhida
             UpdateMonitorNavigationVisibility();
 
-            // Abre a interface do Monitor USB configurada como página inicial padrão
-            NavigateToDefaultMonitor();
+            // Abre o módulo Diagnóstico como tela inicial padrão do TACE
+            NavigateToDiagnostico();
 
             // Escuta mudanças de configuração em tempo de execução
             TACEUI.Core.SettingsManager.OnSettingsChanged += () =>
@@ -172,9 +172,9 @@ namespace TACEUI
             var brushNormalBg = System.Windows.Media.Brushes.Transparent;
             var brushNormalBorder = System.Windows.Media.Brushes.Transparent;
 
-            var brushActiveFg = new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#4EDEA3"));
+            var brushActiveFg = new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#FFFFFF"));
             var brushActiveBg = new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#2D1F5E"));
-            var brushActiveBorder = new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#513BA6"));
+            var brushActiveBorder = new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#7C3AED"));
 
             System.Windows.Controls.Button[] buttons = { BtnMenuMonitor, BtnMenuMonitorPro, BtnMenuLearn, BtnMenuDiagnostico, BtnMenuRelatorios, BtnMenuConfig, BtnMenuSobre };
 
@@ -188,6 +188,13 @@ namespace TACEUI
                     btn.BorderBrush = brushActiveBorder;
                     btn.BorderThickness = new Thickness(1);
                     btn.FontWeight = FontWeights.Bold;
+                    btn.Effect = new System.Windows.Media.Effects.DropShadowEffect
+                    {
+                        Color = (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#7C3AED"),
+                        BlurRadius = 16,
+                        ShadowDepth = 0,
+                        Opacity = 0.45
+                    };
                 }
                 else
                 {
@@ -196,6 +203,7 @@ namespace TACEUI
                     btn.BorderBrush = brushNormalBorder;
                     btn.BorderThickness = new Thickness(0);
                     btn.FontWeight = FontWeights.SemiBold;
+                    btn.Effect = null;
                 }
             }
         }
@@ -376,6 +384,8 @@ namespace TACEUI
                 else if (e.Key == System.Windows.Input.Key.F8) { diag.RunShortcut(8); e.Handled = true; }
                 else if (e.Key == System.Windows.Input.Key.Escape || e.Key == System.Windows.Input.Key.Space)
                 {
+                    if (e.Key == System.Windows.Input.Key.Space && System.Windows.Input.Keyboard.FocusedElement is System.Windows.Controls.TextBox)
+                        return;
                     diag.PararTestes();
                     e.Handled = true;
                 }

@@ -16,7 +16,7 @@
 #define AppName "TACE"
 #define AppNameLower "TACE"
 #define AppPublisher "Jordan R. Caraujo"
-#define AppExe "TACEui.exe"
+#define AppExe "TACE.exe"
 #define AppVersion "26.10.2026.1739"
 #define DataDirName "TACE"
 
@@ -157,7 +157,7 @@ var
   ResultCode: Integer;
 begin
   Result := True;
-  Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /IM TACEui.exe /T', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /IM TACE.exe /T', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
   Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /IM adb.exe /T', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
   Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /IM gnirehtet.exe /T', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
 end;

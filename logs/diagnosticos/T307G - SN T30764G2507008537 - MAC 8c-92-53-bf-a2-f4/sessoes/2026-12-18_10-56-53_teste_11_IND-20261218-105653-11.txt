@@ -1,0 +1,15 @@
+TACE - Relatório de Diagnóstico
+Execução   : IND-20261218-105653-11
+Tipo       : TESTE INDIVIDUAL — Motor de Vibração / Háptico
+Data/Hora  : 2026-12-18 10:56:53
+Aparelho   : T307G (Positivo)
+Serial     : T30764G2507008537
+MAC        : 8c-92-53-bf-a2-f4
+Duração    : 0.2s
+Pasta      : C:\Users\Administrator\Documents\innov\TACE\logs\diagnosticos\T307G - SN T30764G2507008537 - MAC 8c-92-53-bf-a2-f4
+========================================================================
+[FALHA] 11. Motor de Vibração / Háptico (171 ms) — Serviço de vibração não respondeu via dumpsys vibrator.
+------------------------------------------------------------------------
+Saída:
+Can't find service: vibrator
+
